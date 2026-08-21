@@ -1,0 +1,240 @@
+// Prisma schema for BidToRevCRM
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TenantStatus {
+  ACTIVE
+  SUSPENDED
+  INACTIVE
+}
+
+enum UserRole {
+  STAFF
+  TECHNICIAN
+  ADMINISTRATOR
+}
+
+enum BillingFrequency {
+  QUARTERLY
+  BI_ANNUAL
+  ANNUAL
+}
+
+enum CustomerStatus {
+  CURRENT
+  FORMER
+}
+
+enum CardOnFileStatus {
+  NOT_SET
+  PENDING
+  READY
+  FAILED
+}
+
+enum PaymentStatus {
+  NOT_STARTED
+  REQUIRES_ACTION
+  SUCCEEDED
+  FAILED
+}
+
+enum JobStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum AgreementStatus {
+  DRAFT
+  PENDING
+  SIGNED
+  VOIDED
+}
+
+enum DocumentCategory {
+  SOP
+  TRAINING
+  POLICY
+  PROCESS
+}
+
+model Tenant {
+  id           String         @id @default(cuid())
+  tenantId     String         @unique @default(cuid()) @map("tenant_id")
+  clerkOrgId   String         @unique @map("clerk_org_id")
+  name         String
+  slug         String         @unique
+  status       TenantStatus   @default(ACTIVE)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  users             User[]
+  memberships       TenantMembership[]
+  customers         Customer[]
+  jobs              Job[]
+  signedAgreements SignedAgreement[]
+  internalDocuments InternalDocument[]
+
+  @@map("tenants")
+}
+
+model AuthUser {
+  id             String            @id @default(cuid())
+  authSubject    String            @unique @map("auth_subject")
+  email          String            @unique
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  memberships    TenantMembership[]
+
+  @@map("auth_users")
+}
+
+model TenantMembership {
+  id           String     @id @default(cuid())
+  authUserId   String     @map("auth_user_id")
+  tenantId     String     @map("tenant_id")
+  role         UserRole   @default(STAFF)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  authUser     AuthUser   @relation(fields: [authUserId], references: [id], onDelete: Cascade)
+  tenant       Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  @@unique([authUserId, tenantId])
+  @@index([tenantId])
+  @@map("tenant_memberships")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  tenantId  String   @map("tenant_id")
+  tenant    Tenant   @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  name      String
+  email     String
+  phone     String?
+  role      UserRole @default(STAFF)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignedJobs Job[] @relation("AssignedJobs")
+
+  @@unique([tenantId, email])
+  @@unique([tenantId, id])
+  @@index([tenantId])
+  @@map("users")
+}
+
+model Customer {
+  id                String            @id @default(cuid())
+  tenantId          String            @map("tenant_id")
+  tenant            Tenant            @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  name              String
+  phone             String?
+  email             String?
+  status            CustomerStatus   @default(CURRENT)
+  addressLine1      String?          @map("address_line_1")
+  addressLine2      String?          @map("address_line_2")
+  city              String?
+  state             String?
+  postalCode        String?          @map("postal_code")
+  addresses         Json?
+  billingFrequency  BillingFrequency  @default(QUARTERLY)
+  stripeCustomerId  String?           @unique @map("stripe_customer_id")
+  defaultPaymentMethodId String?      @map("default_payment_method_id")
+  cardOnFileStatus  CardOnFileStatus  @default(NOT_SET) @map("card_on_file_status")
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  jobs              Job[]
+  signedAgreements  SignedAgreement[]
+
+  @@index([tenantId])
+  @@unique([tenantId, id])
+  @@map("customers")
+}
+
+model Job {
+  id           String     @id @default(cuid())
+  tenantId     String     @map("tenant_id")
+  tenant       Tenant     @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  customerId   String
+  customer     Customer   @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Cascade)
+
+  assignedToId String?
+  assignedTo   User?      @relation("AssignedJobs", fields: [tenantId, assignedToId], references: [tenantId, id], onDelete: Restrict)
+
+  title        String
+  scheduledAt  DateTime?
+  completedAt  DateTime?
+  status       JobStatus  @default(SCHEDULED)
+  notes        String     @db.Text
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  signedAgreements SignedAgreement[]
+
+  @@index([tenantId])
+  @@unique([tenantId, id])
+  @@index([customerId])
+  @@index([assignedToId])
+  @@map("jobs")
+}
+
+model SignedAgreement {
+  id          String          @id @default(cuid())
+  tenantId    String          @map("tenant_id")
+  tenant      Tenant          @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  customerId  String
+  customer    Customer        @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Cascade)
+
+  jobId       String?
+  job         Job?             @relation(fields: [tenantId, jobId], references: [tenantId, id], onDelete: Restrict)
+
+  servicePlan String
+  amountCents Int               @default(0)
+  signatureName String?
+  signedAt    DateTime?
+  status      AgreementStatus @default(PENDING)
+  paymentStatus PaymentStatus   @default(NOT_STARTED)
+  stripePaymentIntentId String? @unique @map("stripe_payment_intent_id")
+  documentUrl String?
+  notes       String?         @db.Text
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([tenantId])
+  @@index([customerId])
+  @@map("signed_agreements")
+}
+
+model InternalDocument {
+  id          String            @id @default(cuid())
+  tenantId    String            @map("tenant_id")
+  tenant      Tenant            @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  title       String
+  category    DocumentCategory  @default(SOP)
+  content     String            @db.Text
+  version     Int               @default(1)
+  documentUrl String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@index([tenantId])
+  @@map("internal_documents")
+}
