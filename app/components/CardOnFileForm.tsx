@@ -2,11 +2,7 @@
 
 import { useState } from "react";
 import { CardElement, Elements, useElements, useStripe } from "@stripe/react-stripe-js";
-import { loadStripe } from "@stripe/stripe-js";
-
-const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
-  : null;
+import { useStripePromise } from "@/app/hooks/useStripePromise";
 
 type CardOnFileFormProps = { customerId: string; customerName: string; onComplete: () => void };
 
@@ -61,8 +57,14 @@ function CardForm({ customerId, customerName, onComplete }: CardOnFileFormProps)
 }
 
 export default function CardOnFileForm(props: CardOnFileFormProps) {
+  const { stripePromise, loading } = useStripePromise();
+
+  if (loading) {
+    return <p className="card-message">Loading payment form...</p>;
+  }
+
   if (!stripePromise) {
-    return <p className="card-message">Add the Stripe publishable key to enable card setup.</p>;
+    return <p className="card-message">Connect Stripe in Payments settings to enable card setup.</p>;
   }
 
   return <Elements stripe={stripePromise}><CardForm {...props} /></Elements>;

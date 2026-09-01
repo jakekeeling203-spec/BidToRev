@@ -28,6 +28,7 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
 
 export const BillingFrequency = {
+  ONE_TIME: 'ONE_TIME',
   QUARTERLY: 'QUARTERLY',
   BI_ANNUAL: 'BI_ANNUAL',
   ANNUAL: 'ANNUAL'

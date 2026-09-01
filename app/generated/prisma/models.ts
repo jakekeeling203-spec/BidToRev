@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Tenant'
+export type * from './models/Service'
 export type * from './models/AuthUser'
 export type * from './models/TenantMembership'
 export type * from './models/User'

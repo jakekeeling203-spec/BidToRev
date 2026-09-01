@@ -21,7 +21,7 @@ export async function GET() {
     select: { tenantId: true, name: true },
   });
 
-  const [customers, jobs] = await Promise.all([
+  const [customers, jobs, agreements, services] = await Promise.all([
     prisma.customer.findMany({
       where: { tenantId: tenant.tenantId },
       orderBy: { updatedAt: "desc" },
@@ -30,9 +30,19 @@ export async function GET() {
     prisma.job.findMany({
       where: { tenantId: tenant.tenantId },
       orderBy: [{ scheduledAt: "asc" }, { createdAt: "desc" }],
-      select: { id: true, customerId: true, title: true, scheduledAt: true, status: true, assignedTo: { select: { name: true } }, customer: { select: { name: true } } },
+      select: { id: true, customerId: true, title: true, address: true, oneTimeQuoteCents: true, quarterlyQuoteCents: true, biAnnualQuoteCents: true, annualQuoteCents: true, scheduledAt: true, status: true, assignedTo: { select: { name: true } }, customer: { select: { name: true } }, services: { select: { id: true, name: true } } },
+    }),
+    prisma.signedAgreement.findMany({
+      where: { tenantId: tenant.tenantId },
+      orderBy: { updatedAt: "desc" },
+      select: { id: true, customerId: true, jobId: true, servicePlan: true, amountCents: true, status: true, paymentStatus: true, updatedAt: true, customer: { select: { name: true } } },
+    }),
+    prisma.service.findMany({
+      where: { tenantId: tenant.tenantId },
+      orderBy: { name: "asc" },
+      select: { id: true, name: true, description: true },
     }),
   ]);
 
-  return NextResponse.json({ tenant, customers, jobs, isEmpty: customers.length === 0 && jobs.length === 0 });
+  return NextResponse.json({ tenant, customers, jobs, agreements, services, isEmpty: customers.length === 0 && jobs.length === 0 });
 }

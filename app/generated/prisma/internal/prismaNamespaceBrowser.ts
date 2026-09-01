@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Tenant: 'Tenant',
+  Service: 'Service',
   AuthUser: 'AuthUser',
   TenantMembership: 'TenantMembership',
   User: 'User',
@@ -85,10 +86,26 @@ export const TenantScalarFieldEnum = {
   slug: 'slug',
   status: 'status',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  stripeSecretKey: 'stripeSecretKey',
+  stripePublishableKey: 'stripePublishableKey',
+  stripeWebhookSecret: 'stripeWebhookSecret',
+  stripeConnectedAccountId: 'stripeConnectedAccountId'
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
+
+
+export const ServiceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  name: 'name',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServiceScalarFieldEnum = (typeof ServiceScalarFieldEnum)[keyof typeof ServiceScalarFieldEnum]
 
 
 export const AuthUserScalarFieldEnum = {
@@ -159,6 +176,11 @@ export const JobScalarFieldEnum = {
   customerId: 'customerId',
   assignedToId: 'assignedToId',
   title: 'title',
+  address: 'address',
+  oneTimeQuoteCents: 'oneTimeQuoteCents',
+  quarterlyQuoteCents: 'quarterlyQuoteCents',
+  biAnnualQuoteCents: 'biAnnualQuoteCents',
+  annualQuoteCents: 'annualQuoteCents',
   scheduledAt: 'scheduledAt',
   completedAt: 'completedAt',
   status: 'status',
@@ -178,6 +200,7 @@ export const SignedAgreementScalarFieldEnum = {
   servicePlan: 'servicePlan',
   amountCents: 'amountCents',
   signatureName: 'signatureName',
+  signatureImage: 'signatureImage',
   signedAt: 'signedAt',
   status: 'status',
   paymentStatus: 'paymentStatus',

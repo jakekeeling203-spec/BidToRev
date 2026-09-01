@@ -4,14 +4,19 @@ import { prisma } from "@/lib/prisma";
 import { getStripeClient } from "@/lib/stripe";
 
 export async function POST(request: Request) {
-  const stripe = getStripeClient();
-  const signature = request.headers.get("stripe-signature");
+  const platformSecretKey = process.env.STRIPE_SECRET_KEY;
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
-  if (!signature || !webhookSecret) {
+  if (!platformSecretKey || !webhookSecret) {
+    return NextResponse.json({ error: "Stripe Connect webhook is not configured" }, { status: 400 });
+  }
+
+  const signature = request.headers.get("stripe-signature");
+  if (!signature) {
     return NextResponse.json({ error: "Stripe webhook is not configured" }, { status: 400 });
   }
 
+  const stripe = getStripeClient(platformSecretKey);
   let event: Stripe.Event;
 
   try {

@@ -23,6 +23,11 @@ export * from './enums';
  */
 export type Tenant = Prisma.TenantModel
 /**
+ * Model Service
+ * 
+ */
+export type Service = Prisma.ServiceModel
+/**
  * Model AuthUser
  * 
  */

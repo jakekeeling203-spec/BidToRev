@@ -2,15 +2,16 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
 import { customerWhere, jobWhere } from "@/lib/tenant";
-import { getStripeClient } from "@/lib/stripe";
+import { resolveTenantStripeContext } from "@/lib/tenant-stripe";
 
-const plans = {
-  one_time: { name: "One-time clean", amountCents: 180, intervalMonths: null },
-  annual: { name: "Annual maintenance", amountCents: 420, intervalMonths: 12 },
-  biannual: { name: "Biannual maintenance", amountCents: 720, intervalMonths: 6 },
+const INTERVALS = {
+  oneTime: { field: "oneTimeQuoteCents", label: "One time" },
+  quarterly: { field: "quarterlyQuoteCents", label: "Quarterly" },
+  biAnnual: { field: "biAnnualQuoteCents", label: "Biannual" },
+  annual: { field: "annualQuoteCents", label: "Annual" },
 } as const;
 
-type PlanKey = keyof typeof plans;
+type IntervalKey = keyof typeof INTERVALS;
 
 export async function POST(request: Request) {
   const { userId, orgId } = await auth();
@@ -19,16 +20,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Authentication and an active organization are required" }, { status: 401 });
   }
 
-  const body = await request.json().catch(() => null) as { customerId?: string; jobId?: string; planKey?: string; signatureName?: string; accepted?: boolean } | null;
-  const { customerId, jobId, planKey, signatureName, accepted } = body ?? {};
+  const body = await request.json().catch(() => null) as { customerId?: string; jobId?: string; interval?: string; signatureName?: string; signatureImage?: string; accepted?: boolean } | null;
+  const { customerId, jobId, interval, signatureName, signatureImage, accepted } = body ?? {};
 
-  if (!customerId || !jobId || !planKey || !signatureName?.trim() || accepted !== true) {
-    return NextResponse.json({ error: "Customer, completed job, plan, signature, and acceptance are required" }, { status: 400 });
+  if (!customerId || !jobId || !interval || !signatureName?.trim() || accepted !== true) {
+    return NextResponse.json({ error: "Customer, completed job, quote, signature, and acceptance are required" }, { status: 400 });
   }
 
-  const plan = plans[planKey as PlanKey];
-  if (!plan) {
-    return NextResponse.json({ error: "Invalid service plan" }, { status: 400 });
+  if (!signatureImage?.startsWith("data:image/png;base64,") || signatureImage.length > 2_000_000) {
+    return NextResponse.json({ error: "A drawn signature is required" }, { status: 400 });
+  }
+
+  const intervalConfig = INTERVALS[interval as IntervalKey];
+  if (!intervalConfig) {
+    return NextResponse.json({ error: "Invalid quote interval" }, { status: 400 });
   }
 
   const tenant = await prisma.tenant.findUnique({ where: { clerkOrgId: orgId }, select: { tenantId: true } });
@@ -36,41 +41,64 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Organization is not connected to a CRM tenant" }, { status: 403 });
   }
 
+  const stripeContext = await resolveTenantStripeContext(tenant.tenantId);
+  if (!stripeContext) {
+    return NextResponse.json({ error: "Connect Stripe in Payments settings before collecting payment" }, { status: 409 });
+  }
+
+  const { client: stripe, options } = stripeContext;
+
   const [customer, job] = await Promise.all([
-    prisma.customer.findFirst({ where: customerWhere(tenant.tenantId, { id: customerId }), select: { id: true, stripeCustomerId: true } }),
-    prisma.job.findFirst({ where: jobWhere(tenant.tenantId, { id: jobId, customerId, status: "COMPLETED" }), select: { id: true } }),
+    prisma.customer.findFirst({ where: customerWhere(tenant.tenantId, { id: customerId }), select: { id: true, name: true, email: true, stripeCustomerId: true } }),
+    prisma.job.findFirst({
+      where: jobWhere(tenant.tenantId, { id: jobId, customerId, status: "COMPLETED" }),
+      select: { id: true, title: true, oneTimeQuoteCents: true, quarterlyQuoteCents: true, biAnnualQuoteCents: true, annualQuoteCents: true },
+    }),
   ]);
 
   if (!customer || !job) {
     return NextResponse.json({ error: "Completed job or customer not found in this organization" }, { status: 404 });
   }
 
-  if (!customer.stripeCustomerId) {
-    return NextResponse.json({ error: "Save a card for this customer before purchasing a service plan" }, { status: 409 });
+  const amountCents = job[intervalConfig.field];
+  if (amountCents === null) {
+    return NextResponse.json({ error: "This job was not quoted for that interval" }, { status: 400 });
   }
 
-  const stripe = getStripeClient();
+  let stripeCustomerId = customer.stripeCustomerId;
+  if (!stripeCustomerId) {
+    const stripeCustomer = await stripe.customers.create({
+      name: customer.name,
+      email: customer.email ?? undefined,
+      metadata: { tenantId: tenant.tenantId, customerId: customer.id },
+    }, options);
+    stripeCustomerId = stripeCustomer.id;
+    await prisma.customer.update({ where: { tenantId_id: { tenantId: tenant.tenantId, id: customer.id } }, data: { stripeCustomerId } });
+  }
+
   const paymentIntent = await stripe.paymentIntents.create({
-    amount: plan.amountCents,
+    amount: amountCents,
     currency: "usd",
-    customer: customer.stripeCustomerId,
+    customer: stripeCustomerId,
     setup_future_usage: "off_session",
-    metadata: { tenantId: tenant.tenantId, customerId, jobId, planKey },
-  });
+    automatic_payment_methods: { enabled: true },
+    metadata: { tenantId: tenant.tenantId, customerId, jobId, interval },
+  }, options);
 
   const agreement = await prisma.signedAgreement.create({
     data: {
       tenantId: tenant.tenantId,
       customerId,
       jobId,
-      servicePlan: plan.name,
-      amountCents: plan.amountCents,
+      servicePlan: `${job.title} · ${intervalConfig.label}`,
+      amountCents,
       signatureName: signatureName.trim(),
+      signatureImage,
       signedAt: new Date(),
       status: "SIGNED",
       paymentStatus: "REQUIRES_ACTION",
       stripePaymentIntentId: paymentIntent.id,
-      notes: plan.intervalMonths ? `Next service interval: ${plan.intervalMonths} months` : "One-time service plan",
+      notes: `${intervalConfig.label} quote`,
     },
     select: { id: true, servicePlan: true, amountCents: true, paymentStatus: true },
   });

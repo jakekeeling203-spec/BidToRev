@@ -2,10 +2,9 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { customerWhere } from "@/lib/tenant";
 import { prisma } from "@/lib/prisma";
-import { getStripeClient } from "@/lib/stripe";
+import { resolveTenantStripeContext } from "@/lib/tenant-stripe";
 
 export async function POST(request: Request) {
-  const stripe = getStripeClient();
   const { userId, orgId } = await auth();
 
   if (!userId || !orgId) {
@@ -25,6 +24,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Organization is not connected to a CRM tenant" }, { status: 403 });
   }
 
+  const stripeContext = await resolveTenantStripeContext(tenant.tenantId);
+  if (!stripeContext) {
+    return NextResponse.json({ error: "Connect Stripe in Payments settings before saving a card" }, { status: 409 });
+  }
+
+  const { client: stripe, options } = stripeContext;
+
   const customer = await prisma.customer.findFirst({
     where: customerWhere(tenant.tenantId, { id: customerId }),
     select: { id: true, name: true, email: true, stripeCustomerId: true },
@@ -35,12 +41,12 @@ export async function POST(request: Request) {
   }
 
   const stripeCustomer = customer.stripeCustomerId
-    ? await stripe.customers.retrieve(customer.stripeCustomerId)
+    ? await stripe.customers.retrieve(customer.stripeCustomerId, {}, options)
     : await stripe.customers.create({
         name: customer.name,
         email: customer.email ?? undefined,
         metadata: { tenantId: tenant.tenantId, customerId: customer.id },
-      });
+      }, options);
 
   if (stripeCustomer.deleted) {
     return NextResponse.json({ error: "The Stripe customer is unavailable" }, { status: 409 });
@@ -58,7 +64,7 @@ export async function POST(request: Request) {
     payment_method_types: ["card"],
     usage: "off_session",
     metadata: { tenantId: tenant.tenantId, customerId: customer.id },
-  });
+  }, options);
 
   return NextResponse.json({ clientSecret: setupIntent.client_secret });
 }

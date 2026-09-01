@@ -22,6 +22,7 @@ enum UserRole {
 }
 
 enum BillingFrequency {
+  ONE_TIME
   QUARTERLY
   BI_ANNUAL
   ANNUAL
@@ -77,14 +78,37 @@ model Tenant {
   createdAt    DateTime       @default(now())
   updatedAt    DateTime       @updatedAt
 
+  stripeSecretKey      String?
+  stripePublishableKey String?
+  stripeWebhookSecret  String?
+  stripeConnectedAccountId String?
+
   users             User[]
   memberships       TenantMembership[]
   customers         Customer[]
   jobs              Job[]
+  services          Service[]
   signedAgreements SignedAgreement[]
   internalDocuments InternalDocument[]
 
   @@map("tenants")
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  tenantId    String   @map("tenant_id")
+  tenant      Tenant   @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  jobs        Job[]    @relation("JobServices")
+
+  @@index([tenantId])
+  @@unique([tenantId, id])
+  @@map("services")
 }
 
 model AuthUser {
@@ -178,6 +202,11 @@ model Job {
   assignedTo   User?      @relation("AssignedJobs", fields: [tenantId, assignedToId], references: [tenantId, id], onDelete: Restrict)
 
   title        String
+  address      String     @default("")
+  oneTimeQuoteCents  Int?
+  quarterlyQuoteCents Int?
+  biAnnualQuoteCents Int?
+  annualQuoteCents   Int?
   scheduledAt  DateTime?
   completedAt  DateTime?
   status       JobStatus  @default(SCHEDULED)
@@ -186,6 +215,7 @@ model Job {
   updatedAt    DateTime   @updatedAt
 
   signedAgreements SignedAgreement[]
+  services     Service[]  @relation("JobServices")
 
   @@index([tenantId])
   @@unique([tenantId, id])
@@ -208,6 +238,7 @@ model SignedAgreement {
   servicePlan String
   amountCents Int               @default(0)
   signatureName String?
+  signatureImage String?        @db.Text
   signedAt    DateTime?
   status      AgreementStatus @default(PENDING)
   paymentStatus PaymentStatus   @default(NOT_STARTED)

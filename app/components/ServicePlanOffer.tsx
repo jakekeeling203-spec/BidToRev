@@ -1,36 +1,90 @@
 "use client";
 
 import { useState } from "react";
+import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import SignaturePad from "@/app/components/SignaturePad";
+import { useStripePromise } from "@/app/hooks/useStripePromise";
 
-type ServicePlanOfferProps = { customerId: string; jobId: string; customerName: string; service: string; onClose: () => void };
+export type PlanQuote = { interval: "oneTime" | "quarterly" | "biAnnual" | "annual"; label: string; cents: number };
 
-const plans = [
-  { key: "one_time", title: "One-time clean", price: "$180", detail: "A single return visit when you need it.", color: "coral", featured: false },
-  { key: "annual", title: "Annual maintenance", price: "$420", detail: "One professional clean every year.", color: "mint", featured: true },
-  { key: "biannual", title: "Biannual maintenance", price: "$720", detail: "Two scheduled cleans every year.", color: "blue", featured: false },
-] as const;
+type ServicePlanOfferProps = { customerId: string; jobId: string; customerName: string; service: string; quotes: PlanQuote[]; onClose: () => void };
 
-export default function ServicePlanOffer({ customerId, jobId, customerName, service, onClose }: ServicePlanOfferProps) {
-  const [selectedPlan, setSelectedPlan] = useState("annual");
-  const [signatureName, setSignatureName] = useState(customerName);
-  const [accepted, setAccepted] = useState(false);
-  const [status, setStatus] = useState<string | null>(null);
+const COLORS = ["coral", "mint", "blue"] as const;
+
+function formatCents(cents: number) {
+  return `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+}
+
+function PaymentStep({ amountCents, payerName, onPaid }: { amountCents: number; payerName: string; onPaid: () => void }) {
+  const stripe = useStripe();
+  const elements = useElements();
   const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [succeeded, setSucceeded] = useState(false);
 
-  async function startPayment() {
+  async function pay(event: React.FormEvent) {
+    event.preventDefault();
+    if (!stripe || !elements) return;
     setBusy(true);
-    setStatus(null);
+    setMessage(null);
+    const result = await stripe.confirmPayment({
+      elements,
+      redirect: "if_required",
+      confirmParams: { payment_method_data: { billing_details: { name: payerName } } },
+    });
+    if (result.error) {
+      setMessage(result.error.message ?? "Payment failed. Please try again.");
+      setBusy(false);
+      return;
+    }
+    setSucceeded(true);
+    setBusy(false);
+  }
+
+  if (succeeded) {
+    return <>
+      <p className="payment-ready">Payment received. Thank you!</p>
+      <button type="button" className="primary-button full-width" onClick={onPaid}>Done<span>→</span></button>
+    </>;
+  }
+
+  return <form onSubmit={pay}>
+    <PaymentElement />
+    {message && <p className="form-error">{message}</p>}
+    <button className="primary-button full-width" disabled={!stripe || busy}>{busy ? "Processing payment..." : `Pay ${formatCents(amountCents)}`}<span>→</span></button>
+  </form>;
+}
+
+export default function ServicePlanOffer({ customerId, jobId, customerName, service, quotes, onClose }: ServicePlanOfferProps) {
+  const { stripePromise } = useStripePromise();
+  const [selectedInterval, setSelectedInterval] = useState(quotes[0]?.interval);
+  const [signatureName, setSignatureName] = useState(customerName);
+  const [signatureImage, setSignatureImage] = useState<string | null>(null);
+  const [accepted, setAccepted] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const selectedQuote = quotes.find((quote) => quote.interval === selectedInterval);
+  const isServicePlan = selectedQuote?.interval !== "oneTime";
+
+  async function startCheckout() {
+    setBusy(true);
+    setMessage(null);
     try {
-      const response = await fetch("/api/service-plans/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ customerId, jobId, planKey: selectedPlan, signatureName, accepted }) });
+      const response = await fetch("/api/service-plans/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ customerId, jobId, interval: selectedInterval, signatureName, signatureImage, accepted }) });
       const payload = await response.json() as { clientSecret?: string; error?: string };
       if (!response.ok || !payload.clientSecret) throw new Error(payload.error ?? "Unable to start payment");
-      setStatus("Payment ready. Hand the reader to the customer to tap their card.");
+      setClientSecret(payload.clientSecret);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Unable to start payment");
+      setMessage(error instanceof Error ? error.message : "Unable to start payment");
     } finally {
       setBusy(false);
     }
   }
 
-  return <div className="modal-backdrop"><section className="modal service-plan-modal"><button className="modal-close" onClick={onClose} aria-label="Close">×</button><p className="eyebrow">Service plan offer · {customerName}</p><h2>Keep {service.toLowerCase()} looking its best.</h2><p className="modal-service">Choose the plan that works best for your home. Your next visit will be scheduled after payment.</p><div className="plan-grid">{plans.map((plan) => <button className={`plan-card ${plan.color} ${selectedPlan === plan.key ? "selected" : ""}`} key={plan.key} onClick={() => setSelectedPlan(plan.key)}><span className="plan-check">{selectedPlan === plan.key ? "✓" : ""}</span>{plan.featured && <span className="plan-badge">Most popular</span>}<strong>{plan.title}</strong><b>{plan.price}</b><small>{plan.detail}</small></button>)}</div><div className="signature-box"><label className="input-label">Customer signature<input value={signatureName} onChange={(event) => setSignatureName(event.target.value)} /></label><label className="agreement-check"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} /> I agree to the selected service plan and authorize this payment.</label></div>{status && <p className="payment-ready">{status}</p>}<button className="primary-button full-width" disabled={!accepted || !signatureName.trim() || busy} onClick={startPayment}>{busy ? "Preparing payment..." : "Sign and prepare card tap"}<span>→</span></button><p className="secure-note">Secure payment by Stripe · card details never touch BidToRev</p></section></div>;
+  if (clientSecret && selectedQuote) {
+    return <div className="modal-backdrop"><section className="modal service-plan-modal"><button className="modal-close" onClick={onClose} aria-label="Close">×</button><p className="eyebrow">Payment · {customerName}</p><h2>Complete payment</h2><p className="modal-service">Card, Apple Pay, or Google Pay — tap to pay below.</p>{!stripePromise ? <p className="form-error">Connect Stripe in Payments settings to enable payments.</p> : <Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#174b3c", fontFamily: "DM Sans, sans-serif", borderRadius: "7px" } } }}><PaymentStep amountCents={selectedQuote.cents} payerName={signatureName} onPaid={onClose} /></Elements>}</section></div>;
+  }
+
+  return <div className="modal-backdrop"><section className="modal service-plan-modal"><button className="modal-close" onClick={onClose} aria-label="Close">×</button><p className="eyebrow">Payment · {customerName}</p><h2>Collect payment for {service.toLowerCase()}.</h2><p className="modal-service">This reflects the quote given to the customer for this job.</p>{quotes.length === 0 ? <p className="form-error">This job has no quote on file.</p> : <div className="plan-grid">{quotes.map((quote, index) => <button className={`plan-card ${COLORS[index % COLORS.length]} ${selectedInterval === quote.interval ? "selected" : ""}`} key={quote.interval} onClick={() => setSelectedInterval(quote.interval)}><span className="plan-check">{selectedInterval === quote.interval ? "✓" : ""}</span>{quote.interval !== "oneTime" && <span className="plan-badge">Service Plan</span>}<strong>{quote.label}</strong><b>{formatCents(quote.cents)}</b></button>)}</div>}<div className="signature-box"><label className="input-label">Printed name<input value={signatureName} onChange={(event) => setSignatureName(event.target.value)} /></label><p className="input-label">Draw signature</p><SignaturePad onChange={setSignatureImage} /><label className="agreement-check"><input type="checkbox" checked={accepted} onChange={(event) => setAccepted(event.target.checked)} /> {isServicePlan ? "I agree to this recurring service plan and authorize this payment." : "I agree to this one-time charge and authorize this payment."}</label></div>{message && <p className="form-error">{message}</p>}<button className="primary-button full-width" disabled={!accepted || !signatureName.trim() || !signatureImage || !selectedInterval || busy} onClick={startCheckout}>{busy ? "Preparing payment..." : "Sign and continue to payment"}<span>→</span></button><p className="secure-note">Secure payment by Stripe · card details never touch BidToRev</p></section></div>;
 }

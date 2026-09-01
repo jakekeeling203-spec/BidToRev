@@ -30,19 +30,44 @@ npx prisma migrate deploy
 
 Use TLS for the database connection in deployed environments, and keep `DATABASE_URL` server-only.
 
-## Stripe card on file
+## Stripe setup
 
-Stripe card setup uses a `SetupIntent` and Stripe Elements. BidToRev stores only Stripe customer/payment-method IDs and card setup status; card numbers and CVCs never enter the app or database.
+Stripe powers two things in BidToRev: saving a card on file (`SetupIntent`), and collecting payment when a job is marked complete and the customer signs (`PaymentIntent` + Stripe's Payment Element, with card, Apple Pay, and Google Pay support). BidToRev never stores card numbers or CVCs; only Stripe customer, payment-method, and payment-intent IDs.
 
-Add these server/client values to your local environment:
+There are two ways a company connects Stripe, both from the app's **Payments** tab → Stripe setup:
 
-```env
-STRIPE_SECRET_KEY=sk_test_...
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
-STRIPE_WEBHOOK_SECRET=whsec_...
+### Stripe Connect (recommended — one click, no keys to copy)
+
+This requires a one-time **platform** setup by whoever runs this CRM (not per company):
+
+1. In your own Stripe Dashboard, go to **Settings → Connect**, get set up as a platform, and copy the **Client ID** (`ca_...`).
+2. In Connect settings, add an OAuth redirect URI: `http://localhost:3000/api/billing/connect/callback` (plus your production URL later).
+3. Create **one webhook endpoint** listening to events **on connected accounts**, pointing at `/api/billing/webhook`, subscribed to `setup_intent.succeeded`, `setup_intent.setup_failed`, `payment_intent.succeeded`, `payment_intent.payment_failed`. Copy its signing secret.
+4. Add to `.env`:
+   ```env
+   STRIPE_SECRET_KEY=sk_test_...          # your platform's own secret key
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+   STRIPE_CONNECT_CLIENT_ID=ca_...
+   STRIPE_WEBHOOK_SECRET=whsec_...        # the Connect webhook's signing secret
+   ```
+
+Once these four values are set, every company just clicks **"Connect with Stripe"** on the Payments tab, signs in (or creates an account) on Stripe's hosted page, and is redirected straight back — connected. For local development, forward Connect events with the Stripe CLI:
+
+```bash
+stripe listen --forward-to localhost:3000/api/billing/webhook
 ```
 
-Configure your Stripe webhook endpoint as `/api/billing/webhook` and subscribe to `setup_intent.succeeded`, `setup_intent.setup_failed`, `payment_intent.succeeded`, and `payment_intent.payment_failed`. The webhook marks the customer card or signed service plan as ready, paid, or failed after Stripe confirms the result.
+### Manual setup (fallback)
+
+If Connect isn't configured, or a company prefers not to use it, the Payments tab also offers a "connect manually" option: paste in a Secret key and Publishable key from your own [Stripe Dashboard](https://dashboard.stripe.com/test/apikeys), then add a webhook endpoint using the per-company URL shown there (`/api/billing/webhook/<tenantId>`), subscribed to the same four events, and paste back its signing secret. Forward events locally with:
+
+```bash
+stripe listen --forward-to localhost:3000/api/billing/webhook/<tenantId>
+```
+
+Until a company completes either path, card-on-file and the payment screen show a clear "Connect Stripe in Payments settings" message instead of failing silently.
+
+To have Apple Pay / Google Pay actually appear as tap-to-pay options on the payment screen, enable those payment methods for your Stripe account under **Settings → Payment methods**, and verify your domain for Apple Pay under **Settings → Payment methods → Apple Pay** if serving over a custom domain.
 
 ## Authentication setup
 
