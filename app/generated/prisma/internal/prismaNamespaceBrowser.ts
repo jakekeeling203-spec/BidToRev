@@ -58,6 +58,8 @@ export const ModelName = {
   User: 'User',
   Customer: 'Customer',
   Job: 'Job',
+  Estimate: 'Estimate',
+  JobPhoto: 'JobPhoto',
   SignedAgreement: 'SignedAgreement',
   InternalDocument: 'InternalDocument'
 } as const
@@ -90,7 +92,15 @@ export const TenantScalarFieldEnum = {
   stripeSecretKey: 'stripeSecretKey',
   stripePublishableKey: 'stripePublishableKey',
   stripeWebhookSecret: 'stripeWebhookSecret',
-  stripeConnectedAccountId: 'stripeConnectedAccountId'
+  stripeConnectedAccountId: 'stripeConnectedAccountId',
+  phone: 'phone',
+  email: 'email',
+  addressLine1: 'addressLine1',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  website: 'website',
+  defaultPaymentTermsDays: 'defaultPaymentTermsDays'
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
@@ -160,6 +170,8 @@ export const CustomerScalarFieldEnum = {
   postalCode: 'postalCode',
   addresses: 'addresses',
   billingFrequency: 'billingFrequency',
+  tags: 'tags',
+  leadSource: 'leadSource',
   stripeCustomerId: 'stripeCustomerId',
   defaultPaymentMethodId: 'defaultPaymentMethodId',
   cardOnFileStatus: 'cardOnFileStatus',
@@ -185,11 +197,50 @@ export const JobScalarFieldEnum = {
   completedAt: 'completedAt',
   status: 'status',
   notes: 'notes',
+  recurringSourceId: 'recurringSourceId',
+  reminderSentAt: 'reminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type JobScalarFieldEnum = (typeof JobScalarFieldEnum)[keyof typeof JobScalarFieldEnum]
+
+
+export const EstimateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  jobId: 'jobId',
+  title: 'title',
+  address: 'address',
+  oneTimeQuoteCents: 'oneTimeQuoteCents',
+  quarterlyQuoteCents: 'quarterlyQuoteCents',
+  biAnnualQuoteCents: 'biAnnualQuoteCents',
+  annualQuoteCents: 'annualQuoteCents',
+  notes: 'notes',
+  status: 'status',
+  signatureName: 'signatureName',
+  signatureImage: 'signatureImage',
+  approvedAt: 'approvedAt',
+  declinedAt: 'declinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EstimateScalarFieldEnum = (typeof EstimateScalarFieldEnum)[keyof typeof EstimateScalarFieldEnum]
+
+
+export const JobPhotoScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  jobId: 'jobId',
+  storagePath: 'storagePath',
+  url: 'url',
+  caption: 'caption',
+  createdAt: 'createdAt'
+} as const
+
+export type JobPhotoScalarFieldEnum = (typeof JobPhotoScalarFieldEnum)[keyof typeof JobPhotoScalarFieldEnum]
 
 
 export const SignedAgreementScalarFieldEnum = {
@@ -198,10 +249,13 @@ export const SignedAgreementScalarFieldEnum = {
   customerId: 'customerId',
   jobId: 'jobId',
   servicePlan: 'servicePlan',
+  interval: 'interval',
   amountCents: 'amountCents',
   signatureName: 'signatureName',
   signatureImage: 'signatureImage',
   signedAt: 'signedAt',
+  sentAt: 'sentAt',
+  dueDate: 'dueDate',
   status: 'status',
   paymentStatus: 'paymentStatus',
   stripePaymentIntentId: 'stripePaymentIntentId',

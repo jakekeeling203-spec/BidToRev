@@ -55,6 +55,8 @@ export type JobMinAggregateOutputType = {
   completedAt: Date | null
   status: $Enums.JobStatus | null
   notes: string | null
+  recurringSourceId: string | null
+  reminderSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +76,8 @@ export type JobMaxAggregateOutputType = {
   completedAt: Date | null
   status: $Enums.JobStatus | null
   notes: string | null
+  recurringSourceId: string | null
+  reminderSentAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -93,6 +97,8 @@ export type JobCountAggregateOutputType = {
   completedAt: number
   status: number
   notes: number
+  recurringSourceId: number
+  reminderSentAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -128,6 +134,8 @@ export type JobMinAggregateInputType = {
   completedAt?: true
   status?: true
   notes?: true
+  recurringSourceId?: true
+  reminderSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -147,6 +155,8 @@ export type JobMaxAggregateInputType = {
   completedAt?: true
   status?: true
   notes?: true
+  recurringSourceId?: true
+  reminderSentAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -166,6 +176,8 @@ export type JobCountAggregateInputType = {
   completedAt?: true
   status?: true
   notes?: true
+  recurringSourceId?: true
+  reminderSentAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -272,6 +284,8 @@ export type JobGroupByOutputType = {
   completedAt: Date | null
   status: $Enums.JobStatus
   notes: string
+  recurringSourceId: string | null
+  reminderSentAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: JobCountAggregateOutputType | null
@@ -314,6 +328,8 @@ export type JobWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
   status?: Prisma.EnumJobStatusFilter<"Job"> | $Enums.JobStatus
   notes?: Prisma.StringFilter<"Job"> | string
+  recurringSourceId?: Prisma.StringNullableFilter<"Job"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -321,6 +337,8 @@ export type JobWhereInput = {
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   signedAgreements?: Prisma.SignedAgreementListRelationFilter
   services?: Prisma.ServiceListRelationFilter
+  photos?: Prisma.JobPhotoListRelationFilter
+  estimate?: Prisma.XOR<Prisma.EstimateNullableScalarRelationFilter, Prisma.EstimateWhereInput> | null
 }
 
 export type JobOrderByWithRelationInput = {
@@ -338,6 +356,8 @@ export type JobOrderByWithRelationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recurringSourceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantOrderByWithRelationInput
@@ -345,6 +365,8 @@ export type JobOrderByWithRelationInput = {
   assignedTo?: Prisma.UserOrderByWithRelationInput
   signedAgreements?: Prisma.SignedAgreementOrderByRelationAggregateInput
   services?: Prisma.ServiceOrderByRelationAggregateInput
+  photos?: Prisma.JobPhotoOrderByRelationAggregateInput
+  estimate?: Prisma.EstimateOrderByWithRelationInput
 }
 
 export type JobWhereUniqueInput = Prisma.AtLeast<{
@@ -366,6 +388,8 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   completedAt?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
   status?: Prisma.EnumJobStatusFilter<"Job"> | $Enums.JobStatus
   notes?: Prisma.StringFilter<"Job"> | string
+  recurringSourceId?: Prisma.StringNullableFilter<"Job"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
@@ -373,6 +397,8 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   assignedTo?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   signedAgreements?: Prisma.SignedAgreementListRelationFilter
   services?: Prisma.ServiceListRelationFilter
+  photos?: Prisma.JobPhotoListRelationFilter
+  estimate?: Prisma.XOR<Prisma.EstimateNullableScalarRelationFilter, Prisma.EstimateWhereInput> | null
 }, "id" | "tenantId_id">
 
 export type JobOrderByWithAggregationInput = {
@@ -390,6 +416,8 @@ export type JobOrderByWithAggregationInput = {
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recurringSourceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.JobCountOrderByAggregateInput
@@ -417,6 +445,8 @@ export type JobScalarWhereWithAggregatesInput = {
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Job"> | Date | string | null
   status?: Prisma.EnumJobStatusWithAggregatesFilter<"Job"> | $Enums.JobStatus
   notes?: Prisma.StringWithAggregatesFilter<"Job"> | string
+  recurringSourceId?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Job"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Job"> | Date | string
 }
@@ -433,6 +463,8 @@ export type JobCreateInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
@@ -440,6 +472,8 @@ export type JobCreateInput = {
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
 }
 
 export type JobUncheckedCreateInput = {
@@ -457,10 +491,14 @@ export type JobUncheckedCreateInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
 }
 
 export type JobUpdateInput = {
@@ -475,6 +513,8 @@ export type JobUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
@@ -482,6 +522,8 @@ export type JobUpdateInput = {
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateInput = {
@@ -499,10 +541,14 @@ export type JobUncheckedUpdateInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
 }
 
 export type JobCreateManyInput = {
@@ -520,6 +566,8 @@ export type JobCreateManyInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -536,6 +584,8 @@ export type JobUpdateManyMutationInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -555,6 +605,8 @@ export type JobUncheckedUpdateManyInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -589,6 +641,8 @@ export type JobCountOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recurringSourceId?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -615,6 +669,8 @@ export type JobMaxOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recurringSourceId?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -634,6 +690,8 @@ export type JobMinOrderByAggregateInput = {
   completedAt?: Prisma.SortOrder
   status?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  recurringSourceId?: Prisma.SortOrder
+  reminderSentAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -648,6 +706,11 @@ export type JobSumOrderByAggregateInput = {
 export type JobNullableScalarRelationFilter = {
   is?: Prisma.JobWhereInput | null
   isNot?: Prisma.JobWhereInput | null
+}
+
+export type JobScalarRelationFilter = {
+  is?: Prisma.JobWhereInput
+  isNot?: Prisma.JobWhereInput
 }
 
 export type JobCreateNestedManyWithoutTenantInput = {
@@ -830,6 +893,36 @@ export type EnumJobStatusFieldUpdateOperationsInput = {
   set?: $Enums.JobStatus
 }
 
+export type JobCreateNestedOneWithoutEstimateInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutEstimateInput, Prisma.JobUncheckedCreateWithoutEstimateInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutEstimateInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneWithoutEstimateNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutEstimateInput, Prisma.JobUncheckedCreateWithoutEstimateInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutEstimateInput
+  upsert?: Prisma.JobUpsertWithoutEstimateInput
+  disconnect?: Prisma.JobWhereInput | boolean
+  delete?: Prisma.JobWhereInput | boolean
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutEstimateInput, Prisma.JobUpdateWithoutEstimateInput>, Prisma.JobUncheckedUpdateWithoutEstimateInput>
+}
+
+export type JobCreateNestedOneWithoutPhotosInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutPhotosInput, Prisma.JobUncheckedCreateWithoutPhotosInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutPhotosInput
+  connect?: Prisma.JobWhereUniqueInput
+}
+
+export type JobUpdateOneRequiredWithoutPhotosNestedInput = {
+  create?: Prisma.XOR<Prisma.JobCreateWithoutPhotosInput, Prisma.JobUncheckedCreateWithoutPhotosInput>
+  connectOrCreate?: Prisma.JobCreateOrConnectWithoutPhotosInput
+  upsert?: Prisma.JobUpsertWithoutPhotosInput
+  connect?: Prisma.JobWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.JobUpdateToOneWithWhereWithoutPhotosInput, Prisma.JobUpdateWithoutPhotosInput>, Prisma.JobUncheckedUpdateWithoutPhotosInput>
+}
+
 export type JobCreateNestedOneWithoutSignedAgreementsInput = {
   create?: Prisma.XOR<Prisma.JobCreateWithoutSignedAgreementsInput, Prisma.JobUncheckedCreateWithoutSignedAgreementsInput>
   connectOrCreate?: Prisma.JobCreateOrConnectWithoutSignedAgreementsInput
@@ -858,12 +951,16 @@ export type JobCreateWithoutTenantInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutTenantInput = {
@@ -880,10 +977,14 @@ export type JobUncheckedCreateWithoutTenantInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutTenantInput = {
@@ -930,6 +1031,8 @@ export type JobScalarWhereInput = {
   completedAt?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
   status?: Prisma.EnumJobStatusFilter<"Job"> | $Enums.JobStatus
   notes?: Prisma.StringFilter<"Job"> | string
+  recurringSourceId?: Prisma.StringNullableFilter<"Job"> | string | null
+  reminderSentAt?: Prisma.DateTimeNullableFilter<"Job"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Job"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Job"> | Date | string
 }
@@ -946,12 +1049,16 @@ export type JobCreateWithoutServicesInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
   customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutServicesInput = {
@@ -969,9 +1076,13 @@ export type JobUncheckedCreateWithoutServicesInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutServicesInput = {
@@ -1007,12 +1118,16 @@ export type JobCreateWithoutAssignedToInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
   customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutAssignedToInput = {
@@ -1028,10 +1143,14 @@ export type JobUncheckedCreateWithoutAssignedToInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutAssignedToInput = {
@@ -1072,12 +1191,16 @@ export type JobCreateWithoutCustomerInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutCustomerInput = {
@@ -1093,10 +1216,14 @@ export type JobUncheckedCreateWithoutCustomerInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutCustomerInput = {
@@ -1125,6 +1252,230 @@ export type JobUpdateManyWithWhereWithoutCustomerInput = {
   data: Prisma.XOR<Prisma.JobUpdateManyMutationInput, Prisma.JobUncheckedUpdateManyWithoutCustomerInput>
 }
 
+export type JobCreateWithoutEstimateInput = {
+  id?: string
+  title: string
+  address?: string
+  oneTimeQuoteCents?: number | null
+  quarterlyQuoteCents?: number | null
+  biAnnualQuoteCents?: number | null
+  annualQuoteCents?: number | null
+  scheduledAt?: Date | string | null
+  completedAt?: Date | string | null
+  status?: $Enums.JobStatus
+  notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
+  customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
+  signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
+  services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutEstimateInput = {
+  id?: string
+  tenantId: string
+  customerId: string
+  assignedToId?: string | null
+  title: string
+  address?: string
+  oneTimeQuoteCents?: number | null
+  quarterlyQuoteCents?: number | null
+  biAnnualQuoteCents?: number | null
+  annualQuoteCents?: number | null
+  scheduledAt?: Date | string | null
+  completedAt?: Date | string | null
+  status?: $Enums.JobStatus
+  notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutEstimateInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutEstimateInput, Prisma.JobUncheckedCreateWithoutEstimateInput>
+}
+
+export type JobUpsertWithoutEstimateInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutEstimateInput, Prisma.JobUncheckedUpdateWithoutEstimateInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutEstimateInput, Prisma.JobUncheckedCreateWithoutEstimateInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutEstimateInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutEstimateInput, Prisma.JobUncheckedUpdateWithoutEstimateInput>
+}
+
+export type JobUpdateWithoutEstimateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  oneTimeQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  quarterlyQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  biAnnualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
+  signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutEstimateInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  oneTimeQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  quarterlyQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  biAnnualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+}
+
+export type JobCreateWithoutPhotosInput = {
+  id?: string
+  title: string
+  address?: string
+  oneTimeQuoteCents?: number | null
+  quarterlyQuoteCents?: number | null
+  biAnnualQuoteCents?: number | null
+  annualQuoteCents?: number | null
+  scheduledAt?: Date | string | null
+  completedAt?: Date | string | null
+  status?: $Enums.JobStatus
+  notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
+  customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
+  assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
+  signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutJobInput
+  services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
+}
+
+export type JobUncheckedCreateWithoutPhotosInput = {
+  id?: string
+  tenantId: string
+  customerId: string
+  assignedToId?: string | null
+  title: string
+  address?: string
+  oneTimeQuoteCents?: number | null
+  quarterlyQuoteCents?: number | null
+  biAnnualQuoteCents?: number | null
+  annualQuoteCents?: number | null
+  scheduledAt?: Date | string | null
+  completedAt?: Date | string | null
+  status?: $Enums.JobStatus
+  notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutJobInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
+}
+
+export type JobCreateOrConnectWithoutPhotosInput = {
+  where: Prisma.JobWhereUniqueInput
+  create: Prisma.XOR<Prisma.JobCreateWithoutPhotosInput, Prisma.JobUncheckedCreateWithoutPhotosInput>
+}
+
+export type JobUpsertWithoutPhotosInput = {
+  update: Prisma.XOR<Prisma.JobUpdateWithoutPhotosInput, Prisma.JobUncheckedUpdateWithoutPhotosInput>
+  create: Prisma.XOR<Prisma.JobCreateWithoutPhotosInput, Prisma.JobUncheckedCreateWithoutPhotosInput>
+  where?: Prisma.JobWhereInput
+}
+
+export type JobUpdateToOneWithWhereWithoutPhotosInput = {
+  where?: Prisma.JobWhereInput
+  data: Prisma.XOR<Prisma.JobUpdateWithoutPhotosInput, Prisma.JobUncheckedUpdateWithoutPhotosInput>
+}
+
+export type JobUpdateWithoutPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  oneTimeQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  quarterlyQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  biAnnualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
+  assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
+  signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
+}
+
+export type JobUncheckedUpdateWithoutPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  assignedToId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  oneTimeQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  quarterlyQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  biAnnualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  annualQuoteCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  scheduledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
+  notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
+}
+
 export type JobCreateWithoutSignedAgreementsInput = {
   id?: string
   title: string
@@ -1137,12 +1488,16 @@ export type JobCreateWithoutSignedAgreementsInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutJobsInput
   customer: Prisma.CustomerCreateNestedOneWithoutJobsInput
   assignedTo?: Prisma.UserCreateNestedOneWithoutAssignedJobsInput
   services?: Prisma.ServiceCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateCreateNestedOneWithoutJobInput
 }
 
 export type JobUncheckedCreateWithoutSignedAgreementsInput = {
@@ -1160,9 +1515,13 @@ export type JobUncheckedCreateWithoutSignedAgreementsInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutJobsInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutJobInput
+  estimate?: Prisma.EstimateUncheckedCreateNestedOneWithoutJobInput
 }
 
 export type JobCreateOrConnectWithoutSignedAgreementsInput = {
@@ -1193,12 +1552,16 @@ export type JobUpdateWithoutSignedAgreementsInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutSignedAgreementsInput = {
@@ -1216,9 +1579,13 @@ export type JobUncheckedUpdateWithoutSignedAgreementsInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
 }
 
 export type JobCreateManyTenantInput = {
@@ -1235,6 +1602,8 @@ export type JobCreateManyTenantInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1251,12 +1620,16 @@ export type JobUpdateWithoutTenantInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutTenantInput = {
@@ -1273,10 +1646,14 @@ export type JobUncheckedUpdateWithoutTenantInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutTenantInput = {
@@ -1293,6 +1670,8 @@ export type JobUncheckedUpdateManyWithoutTenantInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1309,12 +1688,16 @@ export type JobUpdateWithoutServicesInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutServicesInput = {
@@ -1332,9 +1715,13 @@ export type JobUncheckedUpdateWithoutServicesInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutServicesInput = {
@@ -1352,6 +1739,8 @@ export type JobUncheckedUpdateManyWithoutServicesInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1369,6 +1758,8 @@ export type JobCreateManyAssignedToInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1385,12 +1776,16 @@ export type JobUpdateWithoutAssignedToInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
   customer?: Prisma.CustomerUpdateOneRequiredWithoutJobsNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutAssignedToInput = {
@@ -1406,10 +1801,14 @@ export type JobUncheckedUpdateWithoutAssignedToInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutAssignedToInput = {
@@ -1425,6 +1824,8 @@ export type JobUncheckedUpdateManyWithoutAssignedToInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1442,6 +1843,8 @@ export type JobCreateManyCustomerInput = {
   completedAt?: Date | string | null
   status?: $Enums.JobStatus
   notes: string
+  recurringSourceId?: string | null
+  reminderSentAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1458,12 +1861,16 @@ export type JobUpdateWithoutCustomerInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutJobsNestedInput
   assignedTo?: Prisma.UserUpdateOneWithoutAssignedJobsNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateWithoutCustomerInput = {
@@ -1479,10 +1886,14 @@ export type JobUncheckedUpdateWithoutCustomerInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutJobNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutJobsNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutJobNestedInput
+  estimate?: Prisma.EstimateUncheckedUpdateOneWithoutJobNestedInput
 }
 
 export type JobUncheckedUpdateManyWithoutCustomerInput = {
@@ -1498,6 +1909,8 @@ export type JobUncheckedUpdateManyWithoutCustomerInput = {
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
   notes?: Prisma.StringFieldUpdateOperationsInput | string
+  recurringSourceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reminderSentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1510,11 +1923,13 @@ export type JobUncheckedUpdateManyWithoutCustomerInput = {
 export type JobCountOutputType = {
   signedAgreements: number
   services: number
+  photos: number
 }
 
 export type JobCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   signedAgreements?: boolean | JobCountOutputTypeCountSignedAgreementsArgs
   services?: boolean | JobCountOutputTypeCountServicesArgs
+  photos?: boolean | JobCountOutputTypeCountPhotosArgs
 }
 
 /**
@@ -1541,6 +1956,13 @@ export type JobCountOutputTypeCountServicesArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.ServiceWhereInput
 }
 
+/**
+ * JobCountOutputType without action
+ */
+export type JobCountOutputTypeCountPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPhotoWhereInput
+}
+
 
 export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1557,6 +1979,8 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   completedAt?: boolean
   status?: boolean
   notes?: boolean
+  recurringSourceId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -1564,6 +1988,8 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   assignedTo?: boolean | Prisma.Job$assignedToArgs<ExtArgs>
   signedAgreements?: boolean | Prisma.Job$signedAgreementsArgs<ExtArgs>
   services?: boolean | Prisma.Job$servicesArgs<ExtArgs>
+  photos?: boolean | Prisma.Job$photosArgs<ExtArgs>
+  estimate?: boolean | Prisma.Job$estimateArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
@@ -1582,6 +2008,8 @@ export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extension
   completedAt?: boolean
   status?: boolean
   notes?: boolean
+  recurringSourceId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -1604,6 +2032,8 @@ export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extension
   completedAt?: boolean
   status?: boolean
   notes?: boolean
+  recurringSourceId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -1626,17 +2056,21 @@ export type JobSelectScalar = {
   completedAt?: boolean
   status?: boolean
   notes?: boolean
+  recurringSourceId?: boolean
+  reminderSentAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "customerId" | "assignedToId" | "title" | "address" | "oneTimeQuoteCents" | "quarterlyQuoteCents" | "biAnnualQuoteCents" | "annualQuoteCents" | "scheduledAt" | "completedAt" | "status" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
+export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "customerId" | "assignedToId" | "title" | "address" | "oneTimeQuoteCents" | "quarterlyQuoteCents" | "biAnnualQuoteCents" | "annualQuoteCents" | "scheduledAt" | "completedAt" | "status" | "notes" | "recurringSourceId" | "reminderSentAt" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   assignedTo?: boolean | Prisma.Job$assignedToArgs<ExtArgs>
   signedAgreements?: boolean | Prisma.Job$signedAgreementsArgs<ExtArgs>
   services?: boolean | Prisma.Job$servicesArgs<ExtArgs>
+  photos?: boolean | Prisma.Job$photosArgs<ExtArgs>
+  estimate?: boolean | Prisma.Job$estimateArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type JobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1658,6 +2092,8 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     assignedTo: Prisma.$UserPayload<ExtArgs> | null
     signedAgreements: Prisma.$SignedAgreementPayload<ExtArgs>[]
     services: Prisma.$ServicePayload<ExtArgs>[]
+    photos: Prisma.$JobPhotoPayload<ExtArgs>[]
+    estimate: Prisma.$EstimatePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1674,6 +2110,8 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     completedAt: Date | null
     status: $Enums.JobStatus
     notes: string
+    recurringSourceId: string | null
+    reminderSentAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["job"]>
@@ -2075,6 +2513,8 @@ export interface Prisma__JobClient<T, Null = never, ExtArgs extends runtime.Type
   assignedTo<T extends Prisma.Job$assignedToArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$assignedToArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   signedAgreements<T extends Prisma.Job$signedAgreementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$signedAgreementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignedAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   services<T extends Prisma.Job$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  photos<T extends Prisma.Job$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  estimate<T extends Prisma.Job$estimateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Job$estimateArgs<ExtArgs>>): Prisma.Prisma__EstimateClient<runtime.Types.Result.GetResult<Prisma.$EstimatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2118,6 +2558,8 @@ export interface JobFieldRefs {
   readonly completedAt: Prisma.FieldRef<"Job", 'DateTime'>
   readonly status: Prisma.FieldRef<"Job", 'JobStatus'>
   readonly notes: Prisma.FieldRef<"Job", 'String'>
+  readonly recurringSourceId: Prisma.FieldRef<"Job", 'String'>
+  readonly reminderSentAt: Prisma.FieldRef<"Job", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Job", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Job", 'DateTime'>
 }
@@ -2585,6 +3027,49 @@ export type Job$servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.ServiceScalarFieldEnum | Prisma.ServiceScalarFieldEnum[]
+}
+
+/**
+ * Job.photos
+ */
+export type Job$photosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPhoto
+   */
+  select?: Prisma.JobPhotoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPhoto
+   */
+  omit?: Prisma.JobPhotoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPhotoInclude<ExtArgs> | null
+  where?: Prisma.JobPhotoWhereInput
+  orderBy?: Prisma.JobPhotoOrderByWithRelationInput | Prisma.JobPhotoOrderByWithRelationInput[]
+  cursor?: Prisma.JobPhotoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPhotoScalarFieldEnum | Prisma.JobPhotoScalarFieldEnum[]
+}
+
+/**
+ * Job.estimate
+ */
+export type Job$estimateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Estimate
+   */
+  select?: Prisma.EstimateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Estimate
+   */
+  omit?: Prisma.EstimateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstimateInclude<ExtArgs> | null
+  where?: Prisma.EstimateWhereInput
 }
 
 /**

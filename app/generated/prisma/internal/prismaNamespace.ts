@@ -391,6 +391,8 @@ export const ModelName = {
   User: 'User',
   Customer: 'Customer',
   Job: 'Job',
+  Estimate: 'Estimate',
+  JobPhoto: 'JobPhoto',
   SignedAgreement: 'SignedAgreement',
   InternalDocument: 'InternalDocument'
 } as const
@@ -408,7 +410,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "tenant" | "service" | "authUser" | "tenantMembership" | "user" | "customer" | "job" | "signedAgreement" | "internalDocument"
+    modelProps: "tenant" | "service" | "authUser" | "tenantMembership" | "user" | "customer" | "job" | "estimate" | "jobPhoto" | "signedAgreement" | "internalDocument"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -930,6 +932,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Estimate: {
+      payload: Prisma.$EstimatePayload<ExtArgs>
+      fields: Prisma.EstimateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EstimateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EstimateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>
+        }
+        findFirst: {
+          args: Prisma.EstimateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EstimateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>
+        }
+        findMany: {
+          args: Prisma.EstimateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>[]
+        }
+        create: {
+          args: Prisma.EstimateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>
+        }
+        createMany: {
+          args: Prisma.EstimateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EstimateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>[]
+        }
+        delete: {
+          args: Prisma.EstimateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>
+        }
+        update: {
+          args: Prisma.EstimateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>
+        }
+        deleteMany: {
+          args: Prisma.EstimateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EstimateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EstimateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>[]
+        }
+        upsert: {
+          args: Prisma.EstimateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EstimatePayload>
+        }
+        aggregate: {
+          args: Prisma.EstimateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEstimate>
+        }
+        groupBy: {
+          args: Prisma.EstimateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EstimateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EstimateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EstimateCountAggregateOutputType> | number
+        }
+      }
+    }
+    JobPhoto: {
+      payload: Prisma.$JobPhotoPayload<ExtArgs>
+      fields: Prisma.JobPhotoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobPhotoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobPhotoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        findFirst: {
+          args: Prisma.JobPhotoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobPhotoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        findMany: {
+          args: Prisma.JobPhotoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>[]
+        }
+        create: {
+          args: Prisma.JobPhotoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        createMany: {
+          args: Prisma.JobPhotoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JobPhotoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>[]
+        }
+        delete: {
+          args: Prisma.JobPhotoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        update: {
+          args: Prisma.JobPhotoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobPhotoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobPhotoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobPhotoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>[]
+        }
+        upsert: {
+          args: Prisma.JobPhotoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        aggregate: {
+          args: Prisma.JobPhotoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobPhoto>
+        }
+        groupBy: {
+          args: Prisma.JobPhotoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobPhotoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobPhotoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobPhotoCountAggregateOutputType> | number
+        }
+      }
+    }
     SignedAgreement: {
       payload: Prisma.$SignedAgreementPayload<ExtArgs>
       fields: Prisma.SignedAgreementFieldRefs
@@ -1129,7 +1279,15 @@ export const TenantScalarFieldEnum = {
   stripeSecretKey: 'stripeSecretKey',
   stripePublishableKey: 'stripePublishableKey',
   stripeWebhookSecret: 'stripeWebhookSecret',
-  stripeConnectedAccountId: 'stripeConnectedAccountId'
+  stripeConnectedAccountId: 'stripeConnectedAccountId',
+  phone: 'phone',
+  email: 'email',
+  addressLine1: 'addressLine1',
+  city: 'city',
+  state: 'state',
+  postalCode: 'postalCode',
+  website: 'website',
+  defaultPaymentTermsDays: 'defaultPaymentTermsDays'
 } as const
 
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
@@ -1199,6 +1357,8 @@ export const CustomerScalarFieldEnum = {
   postalCode: 'postalCode',
   addresses: 'addresses',
   billingFrequency: 'billingFrequency',
+  tags: 'tags',
+  leadSource: 'leadSource',
   stripeCustomerId: 'stripeCustomerId',
   defaultPaymentMethodId: 'defaultPaymentMethodId',
   cardOnFileStatus: 'cardOnFileStatus',
@@ -1224,11 +1384,50 @@ export const JobScalarFieldEnum = {
   completedAt: 'completedAt',
   status: 'status',
   notes: 'notes',
+  recurringSourceId: 'recurringSourceId',
+  reminderSentAt: 'reminderSentAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type JobScalarFieldEnum = (typeof JobScalarFieldEnum)[keyof typeof JobScalarFieldEnum]
+
+
+export const EstimateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  jobId: 'jobId',
+  title: 'title',
+  address: 'address',
+  oneTimeQuoteCents: 'oneTimeQuoteCents',
+  quarterlyQuoteCents: 'quarterlyQuoteCents',
+  biAnnualQuoteCents: 'biAnnualQuoteCents',
+  annualQuoteCents: 'annualQuoteCents',
+  notes: 'notes',
+  status: 'status',
+  signatureName: 'signatureName',
+  signatureImage: 'signatureImage',
+  approvedAt: 'approvedAt',
+  declinedAt: 'declinedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EstimateScalarFieldEnum = (typeof EstimateScalarFieldEnum)[keyof typeof EstimateScalarFieldEnum]
+
+
+export const JobPhotoScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  jobId: 'jobId',
+  storagePath: 'storagePath',
+  url: 'url',
+  caption: 'caption',
+  createdAt: 'createdAt'
+} as const
+
+export type JobPhotoScalarFieldEnum = (typeof JobPhotoScalarFieldEnum)[keyof typeof JobPhotoScalarFieldEnum]
 
 
 export const SignedAgreementScalarFieldEnum = {
@@ -1237,10 +1436,13 @@ export const SignedAgreementScalarFieldEnum = {
   customerId: 'customerId',
   jobId: 'jobId',
   servicePlan: 'servicePlan',
+  interval: 'interval',
   amountCents: 'amountCents',
   signatureName: 'signatureName',
   signatureImage: 'signatureImage',
   signedAt: 'signedAt',
+  sentAt: 'sentAt',
+  dueDate: 'dueDate',
   status: 'status',
   paymentStatus: 'paymentStatus',
   stripePaymentIntentId: 'stripePaymentIntentId',
@@ -1358,6 +1560,20 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+/**
  * Reference to a field of type 'UserRole'
  */
 export type EnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserRole'>
@@ -1435,20 +1651,6 @@ export type ListEnumCardOnFileStatusFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'JobStatus'
  */
 export type EnumJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JobStatus'>
@@ -1459,6 +1661,20 @@ export type EnumJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
  * Reference to a field of type 'JobStatus[]'
  */
 export type ListEnumJobStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JobStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'EstimateStatus'
+ */
+export type EnumEstimateStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstimateStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'EstimateStatus[]'
+ */
+export type ListEnumEstimateStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EstimateStatus[]'>
     
 
 
@@ -1634,6 +1850,8 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   customer?: Prisma.CustomerOmit
   job?: Prisma.JobOmit
+  estimate?: Prisma.EstimateOmit
+  jobPhoto?: Prisma.JobPhotoOmit
   signedAgreement?: Prisma.SignedAgreementOmit
   internalDocument?: Prisma.InternalDocumentOmit
 }

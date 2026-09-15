@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CardElement, Elements, useElements, useStripe } from "@stripe/react-stripe-js";
 import { useStripePromise } from "@/app/hooks/useStripePromise";
+import { ArrowRight } from "lucide-react";
 
 type CardOnFileFormProps = { customerId: string; customerName: string; onComplete: () => void };
 
@@ -53,7 +54,7 @@ function CardForm({ customerId, customerName, onComplete }: CardOnFileFormProps)
     }
   }
 
-  return <div className="card-on-file-form"><div className="stripe-card-field"><CardElement options={{ style: { base: { color: "#17231f", fontFamily: "DM Sans, sans-serif", fontSize: "14px", "::placeholder": { color: "#7b857e" } }, invalid: { color: "#bd6857" } } }} /></div><button className="primary-button full-width" disabled={busy || !stripe} onClick={saveCard}>{busy ? "Saving securely..." : "Save card for service plans"} <span>→</span></button>{message && <p className="card-message">{message}</p>}</div>;
+  return <div className="card-on-file-form"><div className="stripe-card-field"><CardElement options={{ style: { base: { color: "#17231f", fontFamily: "DM Sans, sans-serif", fontSize: "14px", "::placeholder": { color: "#7b857e" } }, invalid: { color: "#bd6857" } } }} /></div><button className="primary-button full-width" disabled={busy || !stripe} onClick={saveCard}>{busy ? "Saving securely..." : "Save card for service plans"} <span><ArrowRight size={15} /></span></button>{message && <p className="card-message">{message}</p>}</div>;
 }
 
 export default function CardOnFileForm(props: CardOnFileFormProps) {

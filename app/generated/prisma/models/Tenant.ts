@@ -20,8 +20,18 @@ export type TenantModel = runtime.Types.Result.DefaultSelection<Prisma.$TenantPa
 
 export type AggregateTenant = {
   _count: TenantCountAggregateOutputType | null
+  _avg: TenantAvgAggregateOutputType | null
+  _sum: TenantSumAggregateOutputType | null
   _min: TenantMinAggregateOutputType | null
   _max: TenantMaxAggregateOutputType | null
+}
+
+export type TenantAvgAggregateOutputType = {
+  defaultPaymentTermsDays: number | null
+}
+
+export type TenantSumAggregateOutputType = {
+  defaultPaymentTermsDays: number | null
 }
 
 export type TenantMinAggregateOutputType = {
@@ -37,6 +47,14 @@ export type TenantMinAggregateOutputType = {
   stripePublishableKey: string | null
   stripeWebhookSecret: string | null
   stripeConnectedAccountId: string | null
+  phone: string | null
+  email: string | null
+  addressLine1: string | null
+  city: string | null
+  state: string | null
+  postalCode: string | null
+  website: string | null
+  defaultPaymentTermsDays: number | null
 }
 
 export type TenantMaxAggregateOutputType = {
@@ -52,6 +70,14 @@ export type TenantMaxAggregateOutputType = {
   stripePublishableKey: string | null
   stripeWebhookSecret: string | null
   stripeConnectedAccountId: string | null
+  phone: string | null
+  email: string | null
+  addressLine1: string | null
+  city: string | null
+  state: string | null
+  postalCode: string | null
+  website: string | null
+  defaultPaymentTermsDays: number | null
 }
 
 export type TenantCountAggregateOutputType = {
@@ -67,9 +93,25 @@ export type TenantCountAggregateOutputType = {
   stripePublishableKey: number
   stripeWebhookSecret: number
   stripeConnectedAccountId: number
+  phone: number
+  email: number
+  addressLine1: number
+  city: number
+  state: number
+  postalCode: number
+  website: number
+  defaultPaymentTermsDays: number
   _all: number
 }
 
+
+export type TenantAvgAggregateInputType = {
+  defaultPaymentTermsDays?: true
+}
+
+export type TenantSumAggregateInputType = {
+  defaultPaymentTermsDays?: true
+}
 
 export type TenantMinAggregateInputType = {
   id?: true
@@ -84,6 +126,14 @@ export type TenantMinAggregateInputType = {
   stripePublishableKey?: true
   stripeWebhookSecret?: true
   stripeConnectedAccountId?: true
+  phone?: true
+  email?: true
+  addressLine1?: true
+  city?: true
+  state?: true
+  postalCode?: true
+  website?: true
+  defaultPaymentTermsDays?: true
 }
 
 export type TenantMaxAggregateInputType = {
@@ -99,6 +149,14 @@ export type TenantMaxAggregateInputType = {
   stripePublishableKey?: true
   stripeWebhookSecret?: true
   stripeConnectedAccountId?: true
+  phone?: true
+  email?: true
+  addressLine1?: true
+  city?: true
+  state?: true
+  postalCode?: true
+  website?: true
+  defaultPaymentTermsDays?: true
 }
 
 export type TenantCountAggregateInputType = {
@@ -114,6 +172,14 @@ export type TenantCountAggregateInputType = {
   stripePublishableKey?: true
   stripeWebhookSecret?: true
   stripeConnectedAccountId?: true
+  phone?: true
+  email?: true
+  addressLine1?: true
+  city?: true
+  state?: true
+  postalCode?: true
+  website?: true
+  defaultPaymentTermsDays?: true
   _all?: true
 }
 
@@ -155,6 +221,18 @@ export type TenantAggregateArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: TenantAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: TenantSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: TenantMinAggregateInputType
@@ -185,6 +263,8 @@ export type TenantGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   _count?: TenantCountAggregateInputType | true
+  _avg?: TenantAvgAggregateInputType
+  _sum?: TenantSumAggregateInputType
   _min?: TenantMinAggregateInputType
   _max?: TenantMaxAggregateInputType
 }
@@ -202,7 +282,17 @@ export type TenantGroupByOutputType = {
   stripePublishableKey: string | null
   stripeWebhookSecret: string | null
   stripeConnectedAccountId: string | null
+  phone: string | null
+  email: string | null
+  addressLine1: string | null
+  city: string | null
+  state: string | null
+  postalCode: string | null
+  website: string | null
+  defaultPaymentTermsDays: number
   _count: TenantCountAggregateOutputType | null
+  _avg: TenantAvgAggregateOutputType | null
+  _sum: TenantSumAggregateOutputType | null
   _min: TenantMinAggregateOutputType | null
   _max: TenantMaxAggregateOutputType | null
 }
@@ -238,11 +328,21 @@ export type TenantWhereInput = {
   stripePublishableKey?: Prisma.StringNullableFilter<"Tenant"> | string | null
   stripeWebhookSecret?: Prisma.StringNullableFilter<"Tenant"> | string | null
   stripeConnectedAccountId?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  phone?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  email?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  addressLine1?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  city?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  state?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  postalCode?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  website?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  defaultPaymentTermsDays?: Prisma.IntFilter<"Tenant"> | number
   users?: Prisma.UserListRelationFilter
   memberships?: Prisma.TenantMembershipListRelationFilter
   customers?: Prisma.CustomerListRelationFilter
   jobs?: Prisma.JobListRelationFilter
+  jobPhotos?: Prisma.JobPhotoListRelationFilter
   services?: Prisma.ServiceListRelationFilter
+  estimates?: Prisma.EstimateListRelationFilter
   signedAgreements?: Prisma.SignedAgreementListRelationFilter
   internalDocuments?: Prisma.InternalDocumentListRelationFilter
 }
@@ -260,11 +360,21 @@ export type TenantOrderByWithRelationInput = {
   stripePublishableKey?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeWebhookSecret?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeConnectedAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  addressLine1?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  state?: Prisma.SortOrderInput | Prisma.SortOrder
+  postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  website?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultPaymentTermsDays?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
   memberships?: Prisma.TenantMembershipOrderByRelationAggregateInput
   customers?: Prisma.CustomerOrderByRelationAggregateInput
   jobs?: Prisma.JobOrderByRelationAggregateInput
+  jobPhotos?: Prisma.JobPhotoOrderByRelationAggregateInput
   services?: Prisma.ServiceOrderByRelationAggregateInput
+  estimates?: Prisma.EstimateOrderByRelationAggregateInput
   signedAgreements?: Prisma.SignedAgreementOrderByRelationAggregateInput
   internalDocuments?: Prisma.InternalDocumentOrderByRelationAggregateInput
 }
@@ -285,11 +395,21 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   stripePublishableKey?: Prisma.StringNullableFilter<"Tenant"> | string | null
   stripeWebhookSecret?: Prisma.StringNullableFilter<"Tenant"> | string | null
   stripeConnectedAccountId?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  phone?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  email?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  addressLine1?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  city?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  state?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  postalCode?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  website?: Prisma.StringNullableFilter<"Tenant"> | string | null
+  defaultPaymentTermsDays?: Prisma.IntFilter<"Tenant"> | number
   users?: Prisma.UserListRelationFilter
   memberships?: Prisma.TenantMembershipListRelationFilter
   customers?: Prisma.CustomerListRelationFilter
   jobs?: Prisma.JobListRelationFilter
+  jobPhotos?: Prisma.JobPhotoListRelationFilter
   services?: Prisma.ServiceListRelationFilter
+  estimates?: Prisma.EstimateListRelationFilter
   signedAgreements?: Prisma.SignedAgreementListRelationFilter
   internalDocuments?: Prisma.InternalDocumentListRelationFilter
 }, "id" | "tenantId" | "clerkOrgId" | "slug">
@@ -307,9 +427,19 @@ export type TenantOrderByWithAggregationInput = {
   stripePublishableKey?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeWebhookSecret?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeConnectedAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  email?: Prisma.SortOrderInput | Prisma.SortOrder
+  addressLine1?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  state?: Prisma.SortOrderInput | Prisma.SortOrder
+  postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  website?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultPaymentTermsDays?: Prisma.SortOrder
   _count?: Prisma.TenantCountOrderByAggregateInput
+  _avg?: Prisma.TenantAvgOrderByAggregateInput
   _max?: Prisma.TenantMaxOrderByAggregateInput
   _min?: Prisma.TenantMinOrderByAggregateInput
+  _sum?: Prisma.TenantSumOrderByAggregateInput
 }
 
 export type TenantScalarWhereWithAggregatesInput = {
@@ -328,6 +458,14 @@ export type TenantScalarWhereWithAggregatesInput = {
   stripePublishableKey?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   stripeWebhookSecret?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
   stripeConnectedAccountId?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  phone?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  email?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  addressLine1?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  state?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  postalCode?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  website?: Prisma.StringNullableWithAggregatesFilter<"Tenant"> | string | null
+  defaultPaymentTermsDays?: Prisma.IntWithAggregatesFilter<"Tenant"> | number
 }
 
 export type TenantCreateInput = {
@@ -343,11 +481,21 @@ export type TenantCreateInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
@@ -365,11 +513,21 @@ export type TenantUncheckedCreateInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -387,11 +545,21 @@ export type TenantUpdateInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
@@ -409,11 +577,21 @@ export type TenantUncheckedUpdateInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -431,6 +609,14 @@ export type TenantCreateManyInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
 }
 
 export type TenantUpdateManyMutationInput = {
@@ -446,6 +632,14 @@ export type TenantUpdateManyMutationInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type TenantUncheckedUpdateManyInput = {
@@ -461,6 +655,14 @@ export type TenantUncheckedUpdateManyInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type TenantCountOrderByAggregateInput = {
@@ -476,6 +678,18 @@ export type TenantCountOrderByAggregateInput = {
   stripePublishableKey?: Prisma.SortOrder
   stripeWebhookSecret?: Prisma.SortOrder
   stripeConnectedAccountId?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  addressLine1?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  postalCode?: Prisma.SortOrder
+  website?: Prisma.SortOrder
+  defaultPaymentTermsDays?: Prisma.SortOrder
+}
+
+export type TenantAvgOrderByAggregateInput = {
+  defaultPaymentTermsDays?: Prisma.SortOrder
 }
 
 export type TenantMaxOrderByAggregateInput = {
@@ -491,6 +705,14 @@ export type TenantMaxOrderByAggregateInput = {
   stripePublishableKey?: Prisma.SortOrder
   stripeWebhookSecret?: Prisma.SortOrder
   stripeConnectedAccountId?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  addressLine1?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  postalCode?: Prisma.SortOrder
+  website?: Prisma.SortOrder
+  defaultPaymentTermsDays?: Prisma.SortOrder
 }
 
 export type TenantMinOrderByAggregateInput = {
@@ -506,6 +728,18 @@ export type TenantMinOrderByAggregateInput = {
   stripePublishableKey?: Prisma.SortOrder
   stripeWebhookSecret?: Prisma.SortOrder
   stripeConnectedAccountId?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  email?: Prisma.SortOrder
+  addressLine1?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  postalCode?: Prisma.SortOrder
+  website?: Prisma.SortOrder
+  defaultPaymentTermsDays?: Prisma.SortOrder
+}
+
+export type TenantSumOrderByAggregateInput = {
+  defaultPaymentTermsDays?: Prisma.SortOrder
 }
 
 export type TenantScalarRelationFilter = {
@@ -527,6 +761,14 @@ export type DateTimeFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type TenantCreateNestedOneWithoutServicesInput = {
@@ -599,6 +841,34 @@ export type TenantUpdateOneRequiredWithoutJobsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutJobsInput, Prisma.TenantUpdateWithoutJobsInput>, Prisma.TenantUncheckedUpdateWithoutJobsInput>
 }
 
+export type TenantCreateNestedOneWithoutEstimatesInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutEstimatesInput, Prisma.TenantUncheckedCreateWithoutEstimatesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutEstimatesInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutEstimatesNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutEstimatesInput, Prisma.TenantUncheckedCreateWithoutEstimatesInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutEstimatesInput
+  upsert?: Prisma.TenantUpsertWithoutEstimatesInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutEstimatesInput, Prisma.TenantUpdateWithoutEstimatesInput>, Prisma.TenantUncheckedUpdateWithoutEstimatesInput>
+}
+
+export type TenantCreateNestedOneWithoutJobPhotosInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutJobPhotosInput, Prisma.TenantUncheckedCreateWithoutJobPhotosInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutJobPhotosInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneRequiredWithoutJobPhotosNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutJobPhotosInput, Prisma.TenantUncheckedCreateWithoutJobPhotosInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutJobPhotosInput
+  upsert?: Prisma.TenantUpsertWithoutJobPhotosInput
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutJobPhotosInput, Prisma.TenantUpdateWithoutJobPhotosInput>, Prisma.TenantUncheckedUpdateWithoutJobPhotosInput>
+}
+
 export type TenantCreateNestedOneWithoutSignedAgreementsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutSignedAgreementsInput, Prisma.TenantUncheckedCreateWithoutSignedAgreementsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutSignedAgreementsInput
@@ -640,10 +910,20 @@ export type TenantCreateWithoutServicesInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
@@ -661,10 +941,20 @@ export type TenantUncheckedCreateWithoutServicesInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -698,10 +988,20 @@ export type TenantUpdateWithoutServicesInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
@@ -719,10 +1019,20 @@ export type TenantUncheckedUpdateWithoutServicesInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -740,10 +1050,20 @@ export type TenantCreateWithoutMembershipsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
@@ -761,10 +1081,20 @@ export type TenantUncheckedCreateWithoutMembershipsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -798,10 +1128,20 @@ export type TenantUpdateWithoutMembershipsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
@@ -819,10 +1159,20 @@ export type TenantUncheckedUpdateWithoutMembershipsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -840,10 +1190,20 @@ export type TenantCreateWithoutUsersInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
@@ -861,10 +1221,20 @@ export type TenantUncheckedCreateWithoutUsersInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -898,10 +1268,20 @@ export type TenantUpdateWithoutUsersInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
@@ -919,10 +1299,20 @@ export type TenantUncheckedUpdateWithoutUsersInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -940,10 +1330,20 @@ export type TenantCreateWithoutCustomersInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
@@ -961,10 +1361,20 @@ export type TenantUncheckedCreateWithoutCustomersInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -998,10 +1408,20 @@ export type TenantUpdateWithoutCustomersInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
@@ -1019,10 +1439,20 @@ export type TenantUncheckedUpdateWithoutCustomersInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -1040,10 +1470,20 @@ export type TenantCreateWithoutJobsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
@@ -1061,10 +1501,20 @@ export type TenantUncheckedCreateWithoutJobsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
@@ -1098,10 +1548,20 @@ export type TenantUpdateWithoutJobsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
@@ -1119,10 +1579,300 @@ export type TenantUncheckedUpdateWithoutJobsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
+  signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
+  internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutEstimatesInput = {
+  id?: string
+  tenantId?: string
+  clerkOrgId: string
+  name: string
+  slug: string
+  status?: $Enums.TenantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeSecretKey?: string | null
+  stripePublishableKey?: string | null
+  stripeWebhookSecret?: string | null
+  stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
+  users?: Prisma.UserCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
+  services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
+  internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutEstimatesInput = {
+  id?: string
+  tenantId?: string
+  clerkOrgId: string
+  name: string
+  slug: string
+  status?: $Enums.TenantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeSecretKey?: string | null
+  stripePublishableKey?: string | null
+  stripeWebhookSecret?: string | null
+  stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
+  internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutEstimatesInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutEstimatesInput, Prisma.TenantUncheckedCreateWithoutEstimatesInput>
+}
+
+export type TenantUpsertWithoutEstimatesInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutEstimatesInput, Prisma.TenantUncheckedUpdateWithoutEstimatesInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutEstimatesInput, Prisma.TenantUncheckedCreateWithoutEstimatesInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutEstimatesInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutEstimatesInput, Prisma.TenantUncheckedUpdateWithoutEstimatesInput>
+}
+
+export type TenantUpdateWithoutEstimatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkOrgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeSecretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
+  internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutEstimatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkOrgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeSecretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
+  internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutJobPhotosInput = {
+  id?: string
+  tenantId?: string
+  clerkOrgId: string
+  name: string
+  slug: string
+  status?: $Enums.TenantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeSecretKey?: string | null
+  stripePublishableKey?: string | null
+  stripeWebhookSecret?: string | null
+  stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
+  users?: Prisma.UserCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
+  customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
+  jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
+  signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
+  internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
+}
+
+export type TenantUncheckedCreateWithoutJobPhotosInput = {
+  id?: string
+  tenantId?: string
+  clerkOrgId: string
+  name: string
+  slug: string
+  status?: $Enums.TenantStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  stripeSecretKey?: string | null
+  stripePublishableKey?: string | null
+  stripeWebhookSecret?: string | null
+  stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
+  memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
+  customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
+  signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
+  internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
+}
+
+export type TenantCreateOrConnectWithoutJobPhotosInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutJobPhotosInput, Prisma.TenantUncheckedCreateWithoutJobPhotosInput>
+}
+
+export type TenantUpsertWithoutJobPhotosInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutJobPhotosInput, Prisma.TenantUncheckedUpdateWithoutJobPhotosInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutJobPhotosInput, Prisma.TenantUncheckedCreateWithoutJobPhotosInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutJobPhotosInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutJobPhotosInput, Prisma.TenantUncheckedUpdateWithoutJobPhotosInput>
+}
+
+export type TenantUpdateWithoutJobPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkOrgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeSecretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
+  customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
+  signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
+  internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutJobPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkOrgId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTenantStatusFieldUpdateOperationsInput | $Enums.TenantStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stripeSecretKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
+  users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
+  memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
+  customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
@@ -1140,11 +1890,21 @@ export type TenantCreateWithoutSignedAgreementsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentCreateNestedManyWithoutTenantInput
 }
 
@@ -1161,11 +1921,21 @@ export type TenantUncheckedCreateWithoutSignedAgreementsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   internalDocuments?: Prisma.InternalDocumentUncheckedCreateNestedManyWithoutTenantInput
 }
 
@@ -1198,11 +1968,21 @@ export type TenantUpdateWithoutSignedAgreementsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUpdateManyWithoutTenantNestedInput
 }
 
@@ -1219,11 +1999,21 @@ export type TenantUncheckedUpdateWithoutSignedAgreementsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   internalDocuments?: Prisma.InternalDocumentUncheckedUpdateManyWithoutTenantNestedInput
 }
 
@@ -1240,11 +2030,21 @@ export type TenantCreateWithoutInternalDocumentsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutTenantInput
 }
 
@@ -1261,11 +2061,21 @@ export type TenantUncheckedCreateWithoutInternalDocumentsInput = {
   stripePublishableKey?: string | null
   stripeWebhookSecret?: string | null
   stripeConnectedAccountId?: string | null
+  phone?: string | null
+  email?: string | null
+  addressLine1?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  website?: string | null
+  defaultPaymentTermsDays?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutTenantInput
   memberships?: Prisma.TenantMembershipUncheckedCreateNestedManyWithoutTenantInput
   customers?: Prisma.CustomerUncheckedCreateNestedManyWithoutTenantInput
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutTenantInput
+  jobPhotos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutTenantInput
   services?: Prisma.ServiceUncheckedCreateNestedManyWithoutTenantInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutTenantInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutTenantInput
 }
 
@@ -1298,11 +2108,21 @@ export type TenantUpdateWithoutInternalDocumentsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutTenantNestedInput
 }
 
@@ -1319,11 +2139,21 @@ export type TenantUncheckedUpdateWithoutInternalDocumentsInput = {
   stripePublishableKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeWebhookSecret?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeConnectedAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentTermsDays?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutTenantNestedInput
   memberships?: Prisma.TenantMembershipUncheckedUpdateManyWithoutTenantNestedInput
   customers?: Prisma.CustomerUncheckedUpdateManyWithoutTenantNestedInput
   jobs?: Prisma.JobUncheckedUpdateManyWithoutTenantNestedInput
+  jobPhotos?: Prisma.JobPhotoUncheckedUpdateManyWithoutTenantNestedInput
   services?: Prisma.ServiceUncheckedUpdateManyWithoutTenantNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutTenantNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutTenantNestedInput
 }
 
@@ -1337,7 +2167,9 @@ export type TenantCountOutputType = {
   memberships: number
   customers: number
   jobs: number
+  jobPhotos: number
   services: number
+  estimates: number
   signedAgreements: number
   internalDocuments: number
 }
@@ -1347,7 +2179,9 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   memberships?: boolean | TenantCountOutputTypeCountMembershipsArgs
   customers?: boolean | TenantCountOutputTypeCountCustomersArgs
   jobs?: boolean | TenantCountOutputTypeCountJobsArgs
+  jobPhotos?: boolean | TenantCountOutputTypeCountJobPhotosArgs
   services?: boolean | TenantCountOutputTypeCountServicesArgs
+  estimates?: boolean | TenantCountOutputTypeCountEstimatesArgs
   signedAgreements?: boolean | TenantCountOutputTypeCountSignedAgreementsArgs
   internalDocuments?: boolean | TenantCountOutputTypeCountInternalDocumentsArgs
 }
@@ -1393,8 +2227,22 @@ export type TenantCountOutputTypeCountJobsArgs<ExtArgs extends runtime.Types.Ext
 /**
  * TenantCountOutputType without action
  */
+export type TenantCountOutputTypeCountJobPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPhotoWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
 export type TenantCountOutputTypeCountServicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ServiceWhereInput
+}
+
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountEstimatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EstimateWhereInput
 }
 
 /**
@@ -1425,11 +2273,21 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   stripePublishableKey?: boolean
   stripeWebhookSecret?: boolean
   stripeConnectedAccountId?: boolean
+  phone?: boolean
+  email?: boolean
+  addressLine1?: boolean
+  city?: boolean
+  state?: boolean
+  postalCode?: boolean
+  website?: boolean
+  defaultPaymentTermsDays?: boolean
   users?: boolean | Prisma.Tenant$usersArgs<ExtArgs>
   memberships?: boolean | Prisma.Tenant$membershipsArgs<ExtArgs>
   customers?: boolean | Prisma.Tenant$customersArgs<ExtArgs>
   jobs?: boolean | Prisma.Tenant$jobsArgs<ExtArgs>
+  jobPhotos?: boolean | Prisma.Tenant$jobPhotosArgs<ExtArgs>
   services?: boolean | Prisma.Tenant$servicesArgs<ExtArgs>
+  estimates?: boolean | Prisma.Tenant$estimatesArgs<ExtArgs>
   signedAgreements?: boolean | Prisma.Tenant$signedAgreementsArgs<ExtArgs>
   internalDocuments?: boolean | Prisma.Tenant$internalDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
@@ -1448,6 +2306,14 @@ export type TenantSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   stripePublishableKey?: boolean
   stripeWebhookSecret?: boolean
   stripeConnectedAccountId?: boolean
+  phone?: boolean
+  email?: boolean
+  addressLine1?: boolean
+  city?: boolean
+  state?: boolean
+  postalCode?: boolean
+  website?: boolean
+  defaultPaymentTermsDays?: boolean
 }, ExtArgs["result"]["tenant"]>
 
 export type TenantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1463,6 +2329,14 @@ export type TenantSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   stripePublishableKey?: boolean
   stripeWebhookSecret?: boolean
   stripeConnectedAccountId?: boolean
+  phone?: boolean
+  email?: boolean
+  addressLine1?: boolean
+  city?: boolean
+  state?: boolean
+  postalCode?: boolean
+  website?: boolean
+  defaultPaymentTermsDays?: boolean
 }, ExtArgs["result"]["tenant"]>
 
 export type TenantSelectScalar = {
@@ -1478,15 +2352,25 @@ export type TenantSelectScalar = {
   stripePublishableKey?: boolean
   stripeWebhookSecret?: boolean
   stripeConnectedAccountId?: boolean
+  phone?: boolean
+  email?: boolean
+  addressLine1?: boolean
+  city?: boolean
+  state?: boolean
+  postalCode?: boolean
+  website?: boolean
+  defaultPaymentTermsDays?: boolean
 }
 
-export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clerkOrgId" | "name" | "slug" | "status" | "createdAt" | "updatedAt" | "stripeSecretKey" | "stripePublishableKey" | "stripeWebhookSecret" | "stripeConnectedAccountId", ExtArgs["result"]["tenant"]>
+export type TenantOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "clerkOrgId" | "name" | "slug" | "status" | "createdAt" | "updatedAt" | "stripeSecretKey" | "stripePublishableKey" | "stripeWebhookSecret" | "stripeConnectedAccountId" | "phone" | "email" | "addressLine1" | "city" | "state" | "postalCode" | "website" | "defaultPaymentTermsDays", ExtArgs["result"]["tenant"]>
 export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Tenant$usersArgs<ExtArgs>
   memberships?: boolean | Prisma.Tenant$membershipsArgs<ExtArgs>
   customers?: boolean | Prisma.Tenant$customersArgs<ExtArgs>
   jobs?: boolean | Prisma.Tenant$jobsArgs<ExtArgs>
+  jobPhotos?: boolean | Prisma.Tenant$jobPhotosArgs<ExtArgs>
   services?: boolean | Prisma.Tenant$servicesArgs<ExtArgs>
+  estimates?: boolean | Prisma.Tenant$estimatesArgs<ExtArgs>
   signedAgreements?: boolean | Prisma.Tenant$signedAgreementsArgs<ExtArgs>
   internalDocuments?: boolean | Prisma.Tenant$internalDocumentsArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
@@ -1501,7 +2385,9 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     memberships: Prisma.$TenantMembershipPayload<ExtArgs>[]
     customers: Prisma.$CustomerPayload<ExtArgs>[]
     jobs: Prisma.$JobPayload<ExtArgs>[]
+    jobPhotos: Prisma.$JobPhotoPayload<ExtArgs>[]
     services: Prisma.$ServicePayload<ExtArgs>[]
+    estimates: Prisma.$EstimatePayload<ExtArgs>[]
     signedAgreements: Prisma.$SignedAgreementPayload<ExtArgs>[]
     internalDocuments: Prisma.$InternalDocumentPayload<ExtArgs>[]
   }
@@ -1518,6 +2404,14 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     stripePublishableKey: string | null
     stripeWebhookSecret: string | null
     stripeConnectedAccountId: string | null
+    phone: string | null
+    email: string | null
+    addressLine1: string | null
+    city: string | null
+    state: string | null
+    postalCode: string | null
+    website: string | null
+    defaultPaymentTermsDays: number
   }, ExtArgs["result"]["tenant"]>
   composites: {}
 }
@@ -1916,7 +2810,9 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   memberships<T extends Prisma.Tenant$membershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$membershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   customers<T extends Prisma.Tenant$customersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$customersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   jobs<T extends Prisma.Tenant$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  jobPhotos<T extends Prisma.Tenant$jobPhotosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$jobPhotosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   services<T extends Prisma.Tenant$servicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  estimates<T extends Prisma.Tenant$estimatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$estimatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EstimatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   signedAgreements<T extends Prisma.Tenant$signedAgreementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$signedAgreementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignedAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   internalDocuments<T extends Prisma.Tenant$internalDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$internalDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InternalDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1960,6 +2856,14 @@ export interface TenantFieldRefs {
   readonly stripePublishableKey: Prisma.FieldRef<"Tenant", 'String'>
   readonly stripeWebhookSecret: Prisma.FieldRef<"Tenant", 'String'>
   readonly stripeConnectedAccountId: Prisma.FieldRef<"Tenant", 'String'>
+  readonly phone: Prisma.FieldRef<"Tenant", 'String'>
+  readonly email: Prisma.FieldRef<"Tenant", 'String'>
+  readonly addressLine1: Prisma.FieldRef<"Tenant", 'String'>
+  readonly city: Prisma.FieldRef<"Tenant", 'String'>
+  readonly state: Prisma.FieldRef<"Tenant", 'String'>
+  readonly postalCode: Prisma.FieldRef<"Tenant", 'String'>
+  readonly website: Prisma.FieldRef<"Tenant", 'String'>
+  readonly defaultPaymentTermsDays: Prisma.FieldRef<"Tenant", 'Int'>
 }
     
 
@@ -2449,6 +3353,30 @@ export type Tenant$jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 }
 
 /**
+ * Tenant.jobPhotos
+ */
+export type Tenant$jobPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPhoto
+   */
+  select?: Prisma.JobPhotoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPhoto
+   */
+  omit?: Prisma.JobPhotoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPhotoInclude<ExtArgs> | null
+  where?: Prisma.JobPhotoWhereInput
+  orderBy?: Prisma.JobPhotoOrderByWithRelationInput | Prisma.JobPhotoOrderByWithRelationInput[]
+  cursor?: Prisma.JobPhotoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPhotoScalarFieldEnum | Prisma.JobPhotoScalarFieldEnum[]
+}
+
+/**
  * Tenant.services
  */
 export type Tenant$servicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2470,6 +3398,30 @@ export type Tenant$servicesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ServiceScalarFieldEnum | Prisma.ServiceScalarFieldEnum[]
+}
+
+/**
+ * Tenant.estimates
+ */
+export type Tenant$estimatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Estimate
+   */
+  select?: Prisma.EstimateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Estimate
+   */
+  omit?: Prisma.EstimateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstimateInclude<ExtArgs> | null
+  where?: Prisma.EstimateWhereInput
+  orderBy?: Prisma.EstimateOrderByWithRelationInput | Prisma.EstimateOrderByWithRelationInput[]
+  cursor?: Prisma.EstimateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EstimateScalarFieldEnum | Prisma.EstimateScalarFieldEnum[]
 }
 
 /**

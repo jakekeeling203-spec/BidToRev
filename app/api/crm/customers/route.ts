@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   const { userId, orgId } = await auth();
   if (!userId || !orgId) return NextResponse.json({ error: "Sign in and select a company first" }, { status: 401 });
 
-  const body = await request.json().catch(() => null) as { name?: string; phone?: string; email?: string; addressLine1?: string; city?: string; state?: string; postalCode?: string } | null;
+  const body = await request.json().catch(() => null) as { name?: string; phone?: string; email?: string; addressLine1?: string; city?: string; state?: string; postalCode?: string; tags?: string[]; leadSource?: string } | null;
   if (!body?.name?.trim()) return NextResponse.json({ error: "Customer name is required" }, { status: 400 });
 
   const tenantId = await getTenantId(orgId);
@@ -35,6 +35,8 @@ export async function POST(request: Request) {
       city: body.city?.trim() || null,
       state: body.state?.trim() || null,
       postalCode: body.postalCode?.trim() || null,
+      tags: (body.tags ?? []).map((tag) => tag.trim()).filter(Boolean),
+      leadSource: body.leadSource?.trim() || null,
     },
     select: { id: true, name: true },
   });
@@ -47,6 +49,6 @@ export async function GET() {
   if (!userId || !orgId) return NextResponse.json({ error: "Sign in and select a company first" }, { status: 401 });
 
   const tenantId = await getTenantId(orgId);
-  const customers = await prisma.customer.findMany({ where: { tenantId }, orderBy: { name: "asc" }, select: { id: true, name: true } });
+  const customers = await prisma.customer.findMany({ where: { tenantId }, orderBy: { name: "asc" }, select: { id: true, name: true, addressLine1: true, city: true, state: true, postalCode: true } });
   return NextResponse.json({ customers });
 }

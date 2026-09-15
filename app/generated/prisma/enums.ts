@@ -85,6 +85,16 @@ export const AgreementStatus = {
 export type AgreementStatus = (typeof AgreementStatus)[keyof typeof AgreementStatus]
 
 
+export const EstimateStatus = {
+  DRAFT: 'DRAFT',
+  SENT: 'SENT',
+  APPROVED: 'APPROVED',
+  DECLINED: 'DECLINED'
+} as const
+
+export type EstimateStatus = (typeof EstimateStatus)[keyof typeof EstimateStatus]
+
+
 export const DocumentCategory = {
   SOP: 'SOP',
   TRAINING: 'TRAINING',

@@ -53,6 +53,16 @@ export type Customer = Prisma.CustomerModel
  */
 export type Job = Prisma.JobModel
 /**
+ * Model Estimate
+ * 
+ */
+export type Estimate = Prisma.EstimateModel
+/**
+ * Model JobPhoto
+ * 
+ */
+export type JobPhoto = Prisma.JobPhotoModel
+/**
  * Model SignedAgreement
  * 
  */

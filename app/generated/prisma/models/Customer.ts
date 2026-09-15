@@ -37,6 +37,7 @@ export type CustomerMinAggregateOutputType = {
   state: string | null
   postalCode: string | null
   billingFrequency: $Enums.BillingFrequency | null
+  leadSource: string | null
   stripeCustomerId: string | null
   defaultPaymentMethodId: string | null
   cardOnFileStatus: $Enums.CardOnFileStatus | null
@@ -57,6 +58,7 @@ export type CustomerMaxAggregateOutputType = {
   state: string | null
   postalCode: string | null
   billingFrequency: $Enums.BillingFrequency | null
+  leadSource: string | null
   stripeCustomerId: string | null
   defaultPaymentMethodId: string | null
   cardOnFileStatus: $Enums.CardOnFileStatus | null
@@ -78,6 +80,8 @@ export type CustomerCountAggregateOutputType = {
   postalCode: number
   addresses: number
   billingFrequency: number
+  tags: number
+  leadSource: number
   stripeCustomerId: number
   defaultPaymentMethodId: number
   cardOnFileStatus: number
@@ -100,6 +104,7 @@ export type CustomerMinAggregateInputType = {
   state?: true
   postalCode?: true
   billingFrequency?: true
+  leadSource?: true
   stripeCustomerId?: true
   defaultPaymentMethodId?: true
   cardOnFileStatus?: true
@@ -120,6 +125,7 @@ export type CustomerMaxAggregateInputType = {
   state?: true
   postalCode?: true
   billingFrequency?: true
+  leadSource?: true
   stripeCustomerId?: true
   defaultPaymentMethodId?: true
   cardOnFileStatus?: true
@@ -141,6 +147,8 @@ export type CustomerCountAggregateInputType = {
   postalCode?: true
   addresses?: true
   billingFrequency?: true
+  tags?: true
+  leadSource?: true
   stripeCustomerId?: true
   defaultPaymentMethodId?: true
   cardOnFileStatus?: true
@@ -235,6 +243,8 @@ export type CustomerGroupByOutputType = {
   postalCode: string | null
   addresses: runtime.JsonValue | null
   billingFrequency: $Enums.BillingFrequency
+  tags: string[]
+  leadSource: string | null
   stripeCustomerId: string | null
   defaultPaymentMethodId: string | null
   cardOnFileStatus: $Enums.CardOnFileStatus
@@ -277,6 +287,8 @@ export type CustomerWhereInput = {
   postalCode?: Prisma.StringNullableFilter<"Customer"> | string | null
   addresses?: Prisma.JsonNullableFilter<"Customer">
   billingFrequency?: Prisma.EnumBillingFrequencyFilter<"Customer"> | $Enums.BillingFrequency
+  tags?: Prisma.StringNullableListFilter<"Customer">
+  leadSource?: Prisma.StringNullableFilter<"Customer"> | string | null
   stripeCustomerId?: Prisma.StringNullableFilter<"Customer"> | string | null
   defaultPaymentMethodId?: Prisma.StringNullableFilter<"Customer"> | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFilter<"Customer"> | $Enums.CardOnFileStatus
@@ -285,6 +297,7 @@ export type CustomerWhereInput = {
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   jobs?: Prisma.JobListRelationFilter
   signedAgreements?: Prisma.SignedAgreementListRelationFilter
+  estimates?: Prisma.EstimateListRelationFilter
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -301,6 +314,8 @@ export type CustomerOrderByWithRelationInput = {
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
   addresses?: Prisma.SortOrderInput | Prisma.SortOrder
   billingFrequency?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
+  leadSource?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultPaymentMethodId?: Prisma.SortOrderInput | Prisma.SortOrder
   cardOnFileStatus?: Prisma.SortOrder
@@ -309,6 +324,7 @@ export type CustomerOrderByWithRelationInput = {
   tenant?: Prisma.TenantOrderByWithRelationInput
   jobs?: Prisma.JobOrderByRelationAggregateInput
   signedAgreements?: Prisma.SignedAgreementOrderByRelationAggregateInput
+  estimates?: Prisma.EstimateOrderByRelationAggregateInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -330,6 +346,8 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   postalCode?: Prisma.StringNullableFilter<"Customer"> | string | null
   addresses?: Prisma.JsonNullableFilter<"Customer">
   billingFrequency?: Prisma.EnumBillingFrequencyFilter<"Customer"> | $Enums.BillingFrequency
+  tags?: Prisma.StringNullableListFilter<"Customer">
+  leadSource?: Prisma.StringNullableFilter<"Customer"> | string | null
   defaultPaymentMethodId?: Prisma.StringNullableFilter<"Customer"> | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFilter<"Customer"> | $Enums.CardOnFileStatus
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
@@ -337,6 +355,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   tenant?: Prisma.XOR<Prisma.TenantScalarRelationFilter, Prisma.TenantWhereInput>
   jobs?: Prisma.JobListRelationFilter
   signedAgreements?: Prisma.SignedAgreementListRelationFilter
+  estimates?: Prisma.EstimateListRelationFilter
 }, "id" | "stripeCustomerId" | "tenantId_id">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -353,6 +372,8 @@ export type CustomerOrderByWithAggregationInput = {
   postalCode?: Prisma.SortOrderInput | Prisma.SortOrder
   addresses?: Prisma.SortOrderInput | Prisma.SortOrder
   billingFrequency?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
+  leadSource?: Prisma.SortOrderInput | Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultPaymentMethodId?: Prisma.SortOrderInput | Prisma.SortOrder
   cardOnFileStatus?: Prisma.SortOrder
@@ -380,6 +401,8 @@ export type CustomerScalarWhereWithAggregatesInput = {
   postalCode?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   addresses?: Prisma.JsonNullableWithAggregatesFilter<"Customer">
   billingFrequency?: Prisma.EnumBillingFrequencyWithAggregatesFilter<"Customer"> | $Enums.BillingFrequency
+  tags?: Prisma.StringNullableListFilter<"Customer">
+  leadSource?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   defaultPaymentMethodId?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusWithAggregatesFilter<"Customer"> | $Enums.CardOnFileStatus
@@ -400,6 +423,8 @@ export type CustomerCreateInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -408,6 +433,7 @@ export type CustomerCreateInput = {
   tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
   jobs?: Prisma.JobCreateNestedManyWithoutCustomerInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -424,6 +450,8 @@ export type CustomerUncheckedCreateInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -431,6 +459,7 @@ export type CustomerUncheckedCreateInput = {
   updatedAt?: Date | string
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutCustomerInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -446,6 +475,8 @@ export type CustomerUpdateInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -454,6 +485,7 @@ export type CustomerUpdateInput = {
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
   jobs?: Prisma.JobUpdateManyWithoutCustomerNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -470,6 +502,8 @@ export type CustomerUncheckedUpdateInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -477,6 +511,7 @@ export type CustomerUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.JobUncheckedUpdateManyWithoutCustomerNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -493,6 +528,8 @@ export type CustomerCreateManyInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -513,6 +550,8 @@ export type CustomerUpdateManyMutationInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -534,6 +573,8 @@ export type CustomerUncheckedUpdateManyInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -549,6 +590,14 @@ export type CustomerListRelationFilter = {
 
 export type CustomerOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type CustomerTenantIdIdCompoundUniqueInput = {
@@ -570,6 +619,8 @@ export type CustomerCountOrderByAggregateInput = {
   postalCode?: Prisma.SortOrder
   addresses?: Prisma.SortOrder
   billingFrequency?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
+  leadSource?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrder
   defaultPaymentMethodId?: Prisma.SortOrder
   cardOnFileStatus?: Prisma.SortOrder
@@ -590,6 +641,7 @@ export type CustomerMaxOrderByAggregateInput = {
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
   billingFrequency?: Prisma.SortOrder
+  leadSource?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrder
   defaultPaymentMethodId?: Prisma.SortOrder
   cardOnFileStatus?: Prisma.SortOrder
@@ -610,6 +662,7 @@ export type CustomerMinOrderByAggregateInput = {
   state?: Prisma.SortOrder
   postalCode?: Prisma.SortOrder
   billingFrequency?: Prisma.SortOrder
+  leadSource?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrder
   defaultPaymentMethodId?: Prisma.SortOrder
   cardOnFileStatus?: Prisma.SortOrder
@@ -664,12 +717,21 @@ export type CustomerUncheckedUpdateManyWithoutTenantNestedInput = {
   deleteMany?: Prisma.CustomerScalarWhereInput | Prisma.CustomerScalarWhereInput[]
 }
 
+export type CustomerCreatetagsInput = {
+  set: string[]
+}
+
 export type EnumCustomerStatusFieldUpdateOperationsInput = {
   set?: $Enums.CustomerStatus
 }
 
 export type EnumBillingFrequencyFieldUpdateOperationsInput = {
   set?: $Enums.BillingFrequency
+}
+
+export type CustomerUpdatetagsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type EnumCardOnFileStatusFieldUpdateOperationsInput = {
@@ -688,6 +750,20 @@ export type CustomerUpdateOneRequiredWithoutJobsNestedInput = {
   upsert?: Prisma.CustomerUpsertWithoutJobsInput
   connect?: Prisma.CustomerWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutJobsInput, Prisma.CustomerUpdateWithoutJobsInput>, Prisma.CustomerUncheckedUpdateWithoutJobsInput>
+}
+
+export type CustomerCreateNestedOneWithoutEstimatesInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutEstimatesInput, Prisma.CustomerUncheckedCreateWithoutEstimatesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutEstimatesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneRequiredWithoutEstimatesNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutEstimatesInput, Prisma.CustomerUncheckedCreateWithoutEstimatesInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutEstimatesInput
+  upsert?: Prisma.CustomerUpsertWithoutEstimatesInput
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutEstimatesInput, Prisma.CustomerUpdateWithoutEstimatesInput>, Prisma.CustomerUncheckedUpdateWithoutEstimatesInput>
 }
 
 export type CustomerCreateNestedOneWithoutSignedAgreementsInput = {
@@ -717,6 +793,8 @@ export type CustomerCreateWithoutTenantInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -724,6 +802,7 @@ export type CustomerCreateWithoutTenantInput = {
   updatedAt?: Date | string
   jobs?: Prisma.JobCreateNestedManyWithoutCustomerInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutTenantInput = {
@@ -739,6 +818,8 @@ export type CustomerUncheckedCreateWithoutTenantInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -746,6 +827,7 @@ export type CustomerUncheckedCreateWithoutTenantInput = {
   updatedAt?: Date | string
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutCustomerInput
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutTenantInput = {
@@ -791,6 +873,8 @@ export type CustomerScalarWhereInput = {
   postalCode?: Prisma.StringNullableFilter<"Customer"> | string | null
   addresses?: Prisma.JsonNullableFilter<"Customer">
   billingFrequency?: Prisma.EnumBillingFrequencyFilter<"Customer"> | $Enums.BillingFrequency
+  tags?: Prisma.StringNullableListFilter<"Customer">
+  leadSource?: Prisma.StringNullableFilter<"Customer"> | string | null
   stripeCustomerId?: Prisma.StringNullableFilter<"Customer"> | string | null
   defaultPaymentMethodId?: Prisma.StringNullableFilter<"Customer"> | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFilter<"Customer"> | $Enums.CardOnFileStatus
@@ -811,6 +895,8 @@ export type CustomerCreateWithoutJobsInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -818,6 +904,7 @@ export type CustomerCreateWithoutJobsInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
   signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutJobsInput = {
@@ -834,12 +921,15 @@ export type CustomerUncheckedCreateWithoutJobsInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutJobsInput = {
@@ -871,6 +961,8 @@ export type CustomerUpdateWithoutJobsInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -878,6 +970,7 @@ export type CustomerUpdateWithoutJobsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutJobsInput = {
@@ -894,11 +987,130 @@ export type CustomerUncheckedUpdateWithoutJobsInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerCreateWithoutEstimatesInput = {
+  id?: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  status?: $Enums.CustomerStatus
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
+  stripeCustomerId?: string | null
+  defaultPaymentMethodId?: string | null
+  cardOnFileStatus?: $Enums.CardOnFileStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
+  jobs?: Prisma.JobCreateNestedManyWithoutCustomerInput
+  signedAgreements?: Prisma.SignedAgreementCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutEstimatesInput = {
+  id?: string
+  tenantId: string
+  name: string
+  phone?: string | null
+  email?: string | null
+  status?: $Enums.CustomerStatus
+  addressLine1?: string | null
+  addressLine2?: string | null
+  city?: string | null
+  state?: string | null
+  postalCode?: string | null
+  addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
+  stripeCustomerId?: string | null
+  defaultPaymentMethodId?: string | null
+  cardOnFileStatus?: $Enums.CardOnFileStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutCustomerInput
+  signedAgreements?: Prisma.SignedAgreementUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutEstimatesInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutEstimatesInput, Prisma.CustomerUncheckedCreateWithoutEstimatesInput>
+}
+
+export type CustomerUpsertWithoutEstimatesInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutEstimatesInput, Prisma.CustomerUncheckedUpdateWithoutEstimatesInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutEstimatesInput, Prisma.CustomerUncheckedCreateWithoutEstimatesInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutEstimatesInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutEstimatesInput, Prisma.CustomerUncheckedUpdateWithoutEstimatesInput>
+}
+
+export type CustomerUpdateWithoutEstimatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutCustomerNestedInput
+  signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutEstimatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+  addressLine1?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addressLine2?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutCustomerNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
@@ -915,6 +1127,8 @@ export type CustomerCreateWithoutSignedAgreementsInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -922,6 +1136,7 @@ export type CustomerCreateWithoutSignedAgreementsInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutCustomersInput
   jobs?: Prisma.JobCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutSignedAgreementsInput = {
@@ -938,12 +1153,15 @@ export type CustomerUncheckedCreateWithoutSignedAgreementsInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   jobs?: Prisma.JobUncheckedCreateNestedManyWithoutCustomerInput
+  estimates?: Prisma.EstimateUncheckedCreateNestedManyWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutSignedAgreementsInput = {
@@ -975,6 +1193,8 @@ export type CustomerUpdateWithoutSignedAgreementsInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -982,6 +1202,7 @@ export type CustomerUpdateWithoutSignedAgreementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutCustomersNestedInput
   jobs?: Prisma.JobUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutSignedAgreementsInput = {
@@ -998,12 +1219,15 @@ export type CustomerUncheckedUpdateWithoutSignedAgreementsInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.JobUncheckedUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyTenantInput = {
@@ -1019,6 +1243,8 @@ export type CustomerCreateManyTenantInput = {
   postalCode?: string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: $Enums.BillingFrequency
+  tags?: Prisma.CustomerCreatetagsInput | string[]
+  leadSource?: string | null
   stripeCustomerId?: string | null
   defaultPaymentMethodId?: string | null
   cardOnFileStatus?: $Enums.CardOnFileStatus
@@ -1039,6 +1265,8 @@ export type CustomerUpdateWithoutTenantInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -1046,6 +1274,7 @@ export type CustomerUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.JobUpdateManyWithoutCustomerNestedInput
   signedAgreements?: Prisma.SignedAgreementUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutTenantInput = {
@@ -1061,6 +1290,8 @@ export type CustomerUncheckedUpdateWithoutTenantInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -1068,6 +1299,7 @@ export type CustomerUncheckedUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   jobs?: Prisma.JobUncheckedUpdateManyWithoutCustomerNestedInput
   signedAgreements?: Prisma.SignedAgreementUncheckedUpdateManyWithoutCustomerNestedInput
+  estimates?: Prisma.EstimateUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateManyWithoutTenantInput = {
@@ -1083,6 +1315,8 @@ export type CustomerUncheckedUpdateManyWithoutTenantInput = {
   postalCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   addresses?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   billingFrequency?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
+  tags?: Prisma.CustomerUpdatetagsInput | string[]
+  leadSource?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardOnFileStatus?: Prisma.EnumCardOnFileStatusFieldUpdateOperationsInput | $Enums.CardOnFileStatus
@@ -1098,11 +1332,13 @@ export type CustomerUncheckedUpdateManyWithoutTenantInput = {
 export type CustomerCountOutputType = {
   jobs: number
   signedAgreements: number
+  estimates: number
 }
 
 export type CustomerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   jobs?: boolean | CustomerCountOutputTypeCountJobsArgs
   signedAgreements?: boolean | CustomerCountOutputTypeCountSignedAgreementsArgs
+  estimates?: boolean | CustomerCountOutputTypeCountEstimatesArgs
 }
 
 /**
@@ -1129,6 +1365,13 @@ export type CustomerCountOutputTypeCountSignedAgreementsArgs<ExtArgs extends run
   where?: Prisma.SignedAgreementWhereInput
 }
 
+/**
+ * CustomerCountOutputType without action
+ */
+export type CustomerCountOutputTypeCountEstimatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EstimateWhereInput
+}
+
 
 export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1144,6 +1387,8 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   postalCode?: boolean
   addresses?: boolean
   billingFrequency?: boolean
+  tags?: boolean
+  leadSource?: boolean
   stripeCustomerId?: boolean
   defaultPaymentMethodId?: boolean
   cardOnFileStatus?: boolean
@@ -1152,6 +1397,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   jobs?: boolean | Prisma.Customer$jobsArgs<ExtArgs>
   signedAgreements?: boolean | Prisma.Customer$signedAgreementsArgs<ExtArgs>
+  estimates?: boolean | Prisma.Customer$estimatesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -1169,6 +1415,8 @@ export type CustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   postalCode?: boolean
   addresses?: boolean
   billingFrequency?: boolean
+  tags?: boolean
+  leadSource?: boolean
   stripeCustomerId?: boolean
   defaultPaymentMethodId?: boolean
   cardOnFileStatus?: boolean
@@ -1191,6 +1439,8 @@ export type CustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   postalCode?: boolean
   addresses?: boolean
   billingFrequency?: boolean
+  tags?: boolean
+  leadSource?: boolean
   stripeCustomerId?: boolean
   defaultPaymentMethodId?: boolean
   cardOnFileStatus?: boolean
@@ -1213,6 +1463,8 @@ export type CustomerSelectScalar = {
   postalCode?: boolean
   addresses?: boolean
   billingFrequency?: boolean
+  tags?: boolean
+  leadSource?: boolean
   stripeCustomerId?: boolean
   defaultPaymentMethodId?: boolean
   cardOnFileStatus?: boolean
@@ -1220,11 +1472,12 @@ export type CustomerSelectScalar = {
   updatedAt?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "name" | "phone" | "email" | "status" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "addresses" | "billingFrequency" | "stripeCustomerId" | "defaultPaymentMethodId" | "cardOnFileStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "name" | "phone" | "email" | "status" | "addressLine1" | "addressLine2" | "city" | "state" | "postalCode" | "addresses" | "billingFrequency" | "tags" | "leadSource" | "stripeCustomerId" | "defaultPaymentMethodId" | "cardOnFileStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   jobs?: boolean | Prisma.Customer$jobsArgs<ExtArgs>
   signedAgreements?: boolean | Prisma.Customer$signedAgreementsArgs<ExtArgs>
+  estimates?: boolean | Prisma.Customer$estimatesArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1240,6 +1493,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     tenant: Prisma.$TenantPayload<ExtArgs>
     jobs: Prisma.$JobPayload<ExtArgs>[]
     signedAgreements: Prisma.$SignedAgreementPayload<ExtArgs>[]
+    estimates: Prisma.$EstimatePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1255,6 +1509,8 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     postalCode: string | null
     addresses: runtime.JsonValue | null
     billingFrequency: $Enums.BillingFrequency
+    tags: string[]
+    leadSource: string | null
     stripeCustomerId: string | null
     defaultPaymentMethodId: string | null
     cardOnFileStatus: $Enums.CardOnFileStatus
@@ -1657,6 +1913,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   tenant<T extends Prisma.TenantDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   jobs<T extends Prisma.Customer$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   signedAgreements<T extends Prisma.Customer$signedAgreementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$signedAgreementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SignedAgreementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  estimates<T extends Prisma.Customer$estimatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$estimatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EstimatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1699,6 +1956,8 @@ export interface CustomerFieldRefs {
   readonly postalCode: Prisma.FieldRef<"Customer", 'String'>
   readonly addresses: Prisma.FieldRef<"Customer", 'Json'>
   readonly billingFrequency: Prisma.FieldRef<"Customer", 'BillingFrequency'>
+  readonly tags: Prisma.FieldRef<"Customer", 'String[]'>
+  readonly leadSource: Prisma.FieldRef<"Customer", 'String'>
   readonly stripeCustomerId: Prisma.FieldRef<"Customer", 'String'>
   readonly defaultPaymentMethodId: Prisma.FieldRef<"Customer", 'String'>
   readonly cardOnFileStatus: Prisma.FieldRef<"Customer", 'CardOnFileStatus'>
@@ -2150,6 +2409,30 @@ export type Customer$signedAgreementsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.SignedAgreementScalarFieldEnum | Prisma.SignedAgreementScalarFieldEnum[]
+}
+
+/**
+ * Customer.estimates
+ */
+export type Customer$estimatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Estimate
+   */
+  select?: Prisma.EstimateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Estimate
+   */
+  omit?: Prisma.EstimateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstimateInclude<ExtArgs> | null
+  where?: Prisma.EstimateWhereInput
+  orderBy?: Prisma.EstimateOrderByWithRelationInput | Prisma.EstimateOrderByWithRelationInput[]
+  cursor?: Prisma.EstimateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EstimateScalarFieldEnum | Prisma.EstimateScalarFieldEnum[]
 }
 
 /**

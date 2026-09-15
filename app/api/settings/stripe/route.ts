@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { prisma } from "@/lib/prisma";
-import { resolveTenantId } from "@/lib/clerk-tenant";
+import { resolveTenantId, isOrgAdmin } from "@/lib/clerk-tenant";
 
 function maskSecret(value: string | null) {
   if (!value) return null;
@@ -38,8 +38,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const { userId, orgId } = await auth();
+  const { userId, orgId, orgRole } = await auth();
   if (!userId || !orgId) return NextResponse.json({ error: "Sign in and select a company first" }, { status: 401 });
+  if (!isOrgAdmin(orgRole)) return NextResponse.json({ error: "Only a company admin can change billing settings" }, { status: 403 });
 
   const body = await request.json().catch(() => null) as { secretKey?: string; publishableKey?: string; webhookSecret?: string } | null;
   if (!body) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
@@ -66,8 +67,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
-  const { userId, orgId } = await auth();
+  const { userId, orgId, orgRole } = await auth();
   if (!userId || !orgId) return NextResponse.json({ error: "Sign in and select a company first" }, { status: 401 });
+  if (!isOrgAdmin(orgRole)) return NextResponse.json({ error: "Only a company admin can change billing settings" }, { status: 403 });
 
   const tenantId = await resolveTenantId(orgId);
   await prisma.tenant.update({

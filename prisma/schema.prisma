@@ -62,6 +62,13 @@ enum AgreementStatus {
   VOIDED
 }
 
+enum EstimateStatus {
+  DRAFT
+  SENT
+  APPROVED
+  DECLINED
+}
+
 enum DocumentCategory {
   SOP
   TRAINING
@@ -84,11 +91,22 @@ model Tenant {
   stripeWebhookSecret  String?
   stripeConnectedAccountId String?
 
+  phone        String?
+  email        String?
+  addressLine1 String?
+  city         String?
+  state        String?
+  postalCode   String?
+  website      String?
+  defaultPaymentTermsDays Int @default(14)
+
   users             User[]
   memberships       TenantMembership[]
   customers         Customer[]
   jobs              Job[]
+  jobPhotos         JobPhoto[]
   services          Service[]
+  estimates         Estimate[]
   signedAgreements SignedAgreement[]
   internalDocuments InternalDocument[]
 
@@ -106,6 +124,7 @@ model Service {
   updatedAt   DateTime @updatedAt
 
   jobs        Job[]    @relation("JobServices")
+  estimates   Estimate[] @relation("EstimateServices")
 
   @@index([tenantId])
   @@unique([tenantId, id])
@@ -177,6 +196,8 @@ model Customer {
   postalCode        String?          @map("postal_code")
   addresses         Json?
   billingFrequency  BillingFrequency  @default(QUARTERLY)
+  tags              String[]          @default([])
+  leadSource        String?           @map("lead_source")
   stripeCustomerId  String?           @unique @map("stripe_customer_id")
   defaultPaymentMethodId String?      @map("default_payment_method_id")
   cardOnFileStatus  CardOnFileStatus  @default(NOT_SET) @map("card_on_file_status")
@@ -185,6 +206,7 @@ model Customer {
 
   jobs              Job[]
   signedAgreements  SignedAgreement[]
+  estimates         Estimate[]
 
   @@index([tenantId])
   @@unique([tenantId, id])
@@ -212,17 +234,75 @@ model Job {
   completedAt  DateTime?
   status       JobStatus  @default(SCHEDULED)
   notes        String     @db.Text
+  recurringSourceId String? @map("recurring_source_id")
+  reminderSentAt DateTime? @map("reminder_sent_at")
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
 
   signedAgreements SignedAgreement[]
   services     Service[]  @relation("JobServices")
+  photos       JobPhoto[]
+  estimate     Estimate?
 
   @@index([tenantId])
   @@unique([tenantId, id])
   @@index([customerId])
   @@index([assignedToId])
+  @@index([recurringSourceId])
   @@map("jobs")
+}
+
+model Estimate {
+  id           String         @id @default(cuid())
+  tenantId     String         @map("tenant_id")
+  tenant       Tenant         @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  customerId   String
+  customer     Customer       @relation(fields: [tenantId, customerId], references: [tenantId, id], onDelete: Cascade)
+
+  jobId        String?
+  job          Job?           @relation(fields: [tenantId, jobId], references: [tenantId, id], onDelete: Restrict)
+
+  title        String
+  address      String         @default("")
+  oneTimeQuoteCents  Int?
+  quarterlyQuoteCents Int?
+  biAnnualQuoteCents Int?
+  annualQuoteCents   Int?
+  notes        String         @default("") @db.Text
+  status       EstimateStatus @default(DRAFT)
+  signatureName String?
+  signatureImage String?      @db.Text
+  approvedAt   DateTime?
+  declinedAt   DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  services     Service[]      @relation("EstimateServices")
+
+  @@index([tenantId])
+  @@unique([tenantId, id])
+  @@unique([tenantId, jobId])
+  @@index([customerId])
+  @@map("estimates")
+}
+
+model JobPhoto {
+  id          String   @id @default(cuid())
+  tenantId    String   @map("tenant_id")
+  tenant      Tenant   @relation(fields: [tenantId], references: [tenantId], onDelete: Cascade)
+
+  jobId       String
+  job         Job      @relation(fields: [tenantId, jobId], references: [tenantId, id], onDelete: Cascade)
+
+  storagePath String   @map("storage_path")
+  url         String
+  caption     String?
+  createdAt   DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([jobId])
+  @@map("job_photos")
 }
 
 model SignedAgreement {
@@ -237,10 +317,13 @@ model SignedAgreement {
   job         Job?             @relation(fields: [tenantId, jobId], references: [tenantId, id], onDelete: Restrict)
 
   servicePlan String
+  interval    BillingFrequency @default(ONE_TIME)
   amountCents Int               @default(0)
   signatureName String?
   signatureImage String?        @db.Text
   signedAt    DateTime?
+  sentAt      DateTime?
+  dueDate     DateTime?
   status      AgreementStatus @default(PENDING)
   paymentStatus PaymentStatus   @default(NOT_STARTED)
   stripePaymentIntentId String? @unique @map("stripe_payment_intent_id")

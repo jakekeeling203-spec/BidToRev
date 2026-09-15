@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   const { userId, orgId } = await auth();
   if (!userId || !orgId) return NextResponse.json({ error: "Sign in and select a company first" }, { status: 401 });
 
-  const body = await request.json().catch(() => null) as ({ customerId?: string; serviceIds?: string[]; address?: string; scheduledAt?: string; notes?: string } & Partial<Record<`${QuoteField}Amount`, string>>) | null;
+  const body = await request.json().catch(() => null) as ({ customerId?: string; serviceIds?: string[]; address?: string; scheduledAt?: string; notes?: string; assignedToId?: string } & Partial<Record<`${QuoteField}Amount`, string>>) | null;
   if (!body?.customerId || !body.serviceIds?.length) return NextResponse.json({ error: "Customer and at least one service are required" }, { status: 400 });
   if (!body.address?.trim()) return NextResponse.json({ error: "Job address is required" }, { status: 400 });
 
@@ -50,10 +50,16 @@ export async function POST(request: Request) {
   const services = await prisma.service.findMany({ where: { tenantId: tenant.tenantId, id: { in: body.serviceIds } }, select: { id: true, name: true } });
   if (services.length !== body.serviceIds.length) return NextResponse.json({ error: "One or more selected services were not found in this company" }, { status: 404 });
 
+  if (body.assignedToId) {
+    const assignee = await prisma.user.findFirst({ where: { tenantId: tenant.tenantId, id: body.assignedToId }, select: { id: true } });
+    if (!assignee) return NextResponse.json({ error: "Selected team member was not found in this company" }, { status: 404 });
+  }
+
   const job = await prisma.job.create({
     data: {
       tenantId: tenant.tenantId,
       customerId: customer.id,
+      assignedToId: body.assignedToId || null,
       title: services.map((service) => service.name).join(", "),
       address: body.address.trim(),
       services: { connect: services.map((service) => ({ id: service.id })) },

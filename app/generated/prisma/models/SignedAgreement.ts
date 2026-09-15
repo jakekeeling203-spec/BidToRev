@@ -40,10 +40,13 @@ export type SignedAgreementMinAggregateOutputType = {
   customerId: string | null
   jobId: string | null
   servicePlan: string | null
+  interval: $Enums.BillingFrequency | null
   amountCents: number | null
   signatureName: string | null
   signatureImage: string | null
   signedAt: Date | null
+  sentAt: Date | null
+  dueDate: Date | null
   status: $Enums.AgreementStatus | null
   paymentStatus: $Enums.PaymentStatus | null
   stripePaymentIntentId: string | null
@@ -59,10 +62,13 @@ export type SignedAgreementMaxAggregateOutputType = {
   customerId: string | null
   jobId: string | null
   servicePlan: string | null
+  interval: $Enums.BillingFrequency | null
   amountCents: number | null
   signatureName: string | null
   signatureImage: string | null
   signedAt: Date | null
+  sentAt: Date | null
+  dueDate: Date | null
   status: $Enums.AgreementStatus | null
   paymentStatus: $Enums.PaymentStatus | null
   stripePaymentIntentId: string | null
@@ -78,10 +84,13 @@ export type SignedAgreementCountAggregateOutputType = {
   customerId: number
   jobId: number
   servicePlan: number
+  interval: number
   amountCents: number
   signatureName: number
   signatureImage: number
   signedAt: number
+  sentAt: number
+  dueDate: number
   status: number
   paymentStatus: number
   stripePaymentIntentId: number
@@ -107,10 +116,13 @@ export type SignedAgreementMinAggregateInputType = {
   customerId?: true
   jobId?: true
   servicePlan?: true
+  interval?: true
   amountCents?: true
   signatureName?: true
   signatureImage?: true
   signedAt?: true
+  sentAt?: true
+  dueDate?: true
   status?: true
   paymentStatus?: true
   stripePaymentIntentId?: true
@@ -126,10 +138,13 @@ export type SignedAgreementMaxAggregateInputType = {
   customerId?: true
   jobId?: true
   servicePlan?: true
+  interval?: true
   amountCents?: true
   signatureName?: true
   signatureImage?: true
   signedAt?: true
+  sentAt?: true
+  dueDate?: true
   status?: true
   paymentStatus?: true
   stripePaymentIntentId?: true
@@ -145,10 +160,13 @@ export type SignedAgreementCountAggregateInputType = {
   customerId?: true
   jobId?: true
   servicePlan?: true
+  interval?: true
   amountCents?: true
   signatureName?: true
   signatureImage?: true
   signedAt?: true
+  sentAt?: true
+  dueDate?: true
   status?: true
   paymentStatus?: true
   stripePaymentIntentId?: true
@@ -251,10 +269,13 @@ export type SignedAgreementGroupByOutputType = {
   customerId: string
   jobId: string | null
   servicePlan: string
+  interval: $Enums.BillingFrequency
   amountCents: number
   signatureName: string | null
   signatureImage: string | null
   signedAt: Date | null
+  sentAt: Date | null
+  dueDate: Date | null
   status: $Enums.AgreementStatus
   paymentStatus: $Enums.PaymentStatus
   stripePaymentIntentId: string | null
@@ -293,10 +314,13 @@ export type SignedAgreementWhereInput = {
   customerId?: Prisma.StringFilter<"SignedAgreement"> | string
   jobId?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   servicePlan?: Prisma.StringFilter<"SignedAgreement"> | string
+  interval?: Prisma.EnumBillingFrequencyFilter<"SignedAgreement"> | $Enums.BillingFrequency
   amountCents?: Prisma.IntFilter<"SignedAgreement"> | number
   signatureName?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   signatureImage?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
+  dueDate?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
   status?: Prisma.EnumAgreementStatusFilter<"SignedAgreement"> | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFilter<"SignedAgreement"> | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
@@ -315,10 +339,13 @@ export type SignedAgreementOrderByWithRelationInput = {
   customerId?: Prisma.SortOrder
   jobId?: Prisma.SortOrderInput | Prisma.SortOrder
   servicePlan?: Prisma.SortOrder
+  interval?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
   signatureName?: Prisma.SortOrderInput | Prisma.SortOrder
   signatureImage?: Prisma.SortOrderInput | Prisma.SortOrder
   signedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -341,10 +368,13 @@ export type SignedAgreementWhereUniqueInput = Prisma.AtLeast<{
   customerId?: Prisma.StringFilter<"SignedAgreement"> | string
   jobId?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   servicePlan?: Prisma.StringFilter<"SignedAgreement"> | string
+  interval?: Prisma.EnumBillingFrequencyFilter<"SignedAgreement"> | $Enums.BillingFrequency
   amountCents?: Prisma.IntFilter<"SignedAgreement"> | number
   signatureName?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   signatureImage?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
+  dueDate?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
   status?: Prisma.EnumAgreementStatusFilter<"SignedAgreement"> | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFilter<"SignedAgreement"> | $Enums.PaymentStatus
   documentUrl?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
@@ -362,10 +392,13 @@ export type SignedAgreementOrderByWithAggregationInput = {
   customerId?: Prisma.SortOrder
   jobId?: Prisma.SortOrderInput | Prisma.SortOrder
   servicePlan?: Prisma.SortOrder
+  interval?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
   signatureName?: Prisma.SortOrderInput | Prisma.SortOrder
   signatureImage?: Prisma.SortOrderInput | Prisma.SortOrder
   signedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  sentAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  dueDate?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   stripePaymentIntentId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -389,10 +422,13 @@ export type SignedAgreementScalarWhereWithAggregatesInput = {
   customerId?: Prisma.StringWithAggregatesFilter<"SignedAgreement"> | string
   jobId?: Prisma.StringNullableWithAggregatesFilter<"SignedAgreement"> | string | null
   servicePlan?: Prisma.StringWithAggregatesFilter<"SignedAgreement"> | string
+  interval?: Prisma.EnumBillingFrequencyWithAggregatesFilter<"SignedAgreement"> | $Enums.BillingFrequency
   amountCents?: Prisma.IntWithAggregatesFilter<"SignedAgreement"> | number
   signatureName?: Prisma.StringNullableWithAggregatesFilter<"SignedAgreement"> | string | null
   signatureImage?: Prisma.StringNullableWithAggregatesFilter<"SignedAgreement"> | string | null
   signedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SignedAgreement"> | Date | string | null
+  sentAt?: Prisma.DateTimeNullableWithAggregatesFilter<"SignedAgreement"> | Date | string | null
+  dueDate?: Prisma.DateTimeNullableWithAggregatesFilter<"SignedAgreement"> | Date | string | null
   status?: Prisma.EnumAgreementStatusWithAggregatesFilter<"SignedAgreement"> | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusWithAggregatesFilter<"SignedAgreement"> | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.StringNullableWithAggregatesFilter<"SignedAgreement"> | string | null
@@ -405,10 +441,13 @@ export type SignedAgreementScalarWhereWithAggregatesInput = {
 export type SignedAgreementCreateInput = {
   id?: string
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -427,10 +466,13 @@ export type SignedAgreementUncheckedCreateInput = {
   customerId: string
   jobId?: string | null
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -443,10 +485,13 @@ export type SignedAgreementUncheckedCreateInput = {
 export type SignedAgreementUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -465,10 +510,13 @@ export type SignedAgreementUncheckedUpdateInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -484,10 +532,13 @@ export type SignedAgreementCreateManyInput = {
   customerId: string
   jobId?: string | null
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -500,10 +551,13 @@ export type SignedAgreementCreateManyInput = {
 export type SignedAgreementUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -519,10 +573,13 @@ export type SignedAgreementUncheckedUpdateManyInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -548,10 +605,13 @@ export type SignedAgreementCountOrderByAggregateInput = {
   customerId?: Prisma.SortOrder
   jobId?: Prisma.SortOrder
   servicePlan?: Prisma.SortOrder
+  interval?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
   signatureName?: Prisma.SortOrder
   signatureImage?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   stripePaymentIntentId?: Prisma.SortOrder
@@ -571,10 +631,13 @@ export type SignedAgreementMaxOrderByAggregateInput = {
   customerId?: Prisma.SortOrder
   jobId?: Prisma.SortOrder
   servicePlan?: Prisma.SortOrder
+  interval?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
   signatureName?: Prisma.SortOrder
   signatureImage?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   stripePaymentIntentId?: Prisma.SortOrder
@@ -590,10 +653,13 @@ export type SignedAgreementMinOrderByAggregateInput = {
   customerId?: Prisma.SortOrder
   jobId?: Prisma.SortOrder
   servicePlan?: Prisma.SortOrder
+  interval?: Prisma.SortOrder
   amountCents?: Prisma.SortOrder
   signatureName?: Prisma.SortOrder
   signatureImage?: Prisma.SortOrder
   signedAt?: Prisma.SortOrder
+  sentAt?: Prisma.SortOrder
+  dueDate?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paymentStatus?: Prisma.SortOrder
   stripePaymentIntentId?: Prisma.SortOrder
@@ -733,14 +799,6 @@ export type SignedAgreementUncheckedUpdateManyWithoutJobNestedInput = {
   deleteMany?: Prisma.SignedAgreementScalarWhereInput | Prisma.SignedAgreementScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type EnumAgreementStatusFieldUpdateOperationsInput = {
   set?: $Enums.AgreementStatus
 }
@@ -752,10 +810,13 @@ export type EnumPaymentStatusFieldUpdateOperationsInput = {
 export type SignedAgreementCreateWithoutTenantInput = {
   id?: string
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -772,10 +833,13 @@ export type SignedAgreementUncheckedCreateWithoutTenantInput = {
   customerId: string
   jobId?: string | null
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -820,10 +884,13 @@ export type SignedAgreementScalarWhereInput = {
   customerId?: Prisma.StringFilter<"SignedAgreement"> | string
   jobId?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   servicePlan?: Prisma.StringFilter<"SignedAgreement"> | string
+  interval?: Prisma.EnumBillingFrequencyFilter<"SignedAgreement"> | $Enums.BillingFrequency
   amountCents?: Prisma.IntFilter<"SignedAgreement"> | number
   signatureName?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   signatureImage?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
   signedAt?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
+  sentAt?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
+  dueDate?: Prisma.DateTimeNullableFilter<"SignedAgreement"> | Date | string | null
   status?: Prisma.EnumAgreementStatusFilter<"SignedAgreement"> | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFilter<"SignedAgreement"> | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.StringNullableFilter<"SignedAgreement"> | string | null
@@ -836,10 +903,13 @@ export type SignedAgreementScalarWhereInput = {
 export type SignedAgreementCreateWithoutCustomerInput = {
   id?: string
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -855,10 +925,13 @@ export type SignedAgreementUncheckedCreateWithoutCustomerInput = {
   id?: string
   jobId?: string | null
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -897,10 +970,13 @@ export type SignedAgreementUpdateManyWithWhereWithoutCustomerInput = {
 export type SignedAgreementCreateWithoutJobInput = {
   id?: string
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -916,10 +992,13 @@ export type SignedAgreementUncheckedCreateWithoutJobInput = {
   id?: string
   customerId: string
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -960,10 +1039,13 @@ export type SignedAgreementCreateManyTenantInput = {
   customerId: string
   jobId?: string | null
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -976,10 +1058,13 @@ export type SignedAgreementCreateManyTenantInput = {
 export type SignedAgreementUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -996,10 +1081,13 @@ export type SignedAgreementUncheckedUpdateWithoutTenantInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1014,10 +1102,13 @@ export type SignedAgreementUncheckedUpdateManyWithoutTenantInput = {
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1031,10 +1122,13 @@ export type SignedAgreementCreateManyCustomerInput = {
   id?: string
   jobId?: string | null
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -1047,10 +1141,13 @@ export type SignedAgreementCreateManyCustomerInput = {
 export type SignedAgreementUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1066,10 +1163,13 @@ export type SignedAgreementUncheckedUpdateWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1083,10 +1183,13 @@ export type SignedAgreementUncheckedUpdateManyWithoutCustomerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1100,10 +1203,13 @@ export type SignedAgreementCreateManyJobInput = {
   id?: string
   customerId: string
   servicePlan: string
+  interval?: $Enums.BillingFrequency
   amountCents?: number
   signatureName?: string | null
   signatureImage?: string | null
   signedAt?: Date | string | null
+  sentAt?: Date | string | null
+  dueDate?: Date | string | null
   status?: $Enums.AgreementStatus
   paymentStatus?: $Enums.PaymentStatus
   stripePaymentIntentId?: string | null
@@ -1116,10 +1222,13 @@ export type SignedAgreementCreateManyJobInput = {
 export type SignedAgreementUpdateWithoutJobInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1135,10 +1244,13 @@ export type SignedAgreementUncheckedUpdateWithoutJobInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1152,10 +1264,13 @@ export type SignedAgreementUncheckedUpdateManyWithoutJobInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   customerId?: Prisma.StringFieldUpdateOperationsInput | string
   servicePlan?: Prisma.StringFieldUpdateOperationsInput | string
+  interval?: Prisma.EnumBillingFrequencyFieldUpdateOperationsInput | $Enums.BillingFrequency
   amountCents?: Prisma.IntFieldUpdateOperationsInput | number
   signatureName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  dueDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumAgreementStatusFieldUpdateOperationsInput | $Enums.AgreementStatus
   paymentStatus?: Prisma.EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
   stripePaymentIntentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1173,10 +1288,13 @@ export type SignedAgreementSelect<ExtArgs extends runtime.Types.Extensions.Inter
   customerId?: boolean
   jobId?: boolean
   servicePlan?: boolean
+  interval?: boolean
   amountCents?: boolean
   signatureName?: boolean
   signatureImage?: boolean
   signedAt?: boolean
+  sentAt?: boolean
+  dueDate?: boolean
   status?: boolean
   paymentStatus?: boolean
   stripePaymentIntentId?: boolean
@@ -1195,10 +1313,13 @@ export type SignedAgreementSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   customerId?: boolean
   jobId?: boolean
   servicePlan?: boolean
+  interval?: boolean
   amountCents?: boolean
   signatureName?: boolean
   signatureImage?: boolean
   signedAt?: boolean
+  sentAt?: boolean
+  dueDate?: boolean
   status?: boolean
   paymentStatus?: boolean
   stripePaymentIntentId?: boolean
@@ -1217,10 +1338,13 @@ export type SignedAgreementSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   customerId?: boolean
   jobId?: boolean
   servicePlan?: boolean
+  interval?: boolean
   amountCents?: boolean
   signatureName?: boolean
   signatureImage?: boolean
   signedAt?: boolean
+  sentAt?: boolean
+  dueDate?: boolean
   status?: boolean
   paymentStatus?: boolean
   stripePaymentIntentId?: boolean
@@ -1239,10 +1363,13 @@ export type SignedAgreementSelectScalar = {
   customerId?: boolean
   jobId?: boolean
   servicePlan?: boolean
+  interval?: boolean
   amountCents?: boolean
   signatureName?: boolean
   signatureImage?: boolean
   signedAt?: boolean
+  sentAt?: boolean
+  dueDate?: boolean
   status?: boolean
   paymentStatus?: boolean
   stripePaymentIntentId?: boolean
@@ -1252,7 +1379,7 @@ export type SignedAgreementSelectScalar = {
   updatedAt?: boolean
 }
 
-export type SignedAgreementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "customerId" | "jobId" | "servicePlan" | "amountCents" | "signatureName" | "signatureImage" | "signedAt" | "status" | "paymentStatus" | "stripePaymentIntentId" | "documentUrl" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["signedAgreement"]>
+export type SignedAgreementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "customerId" | "jobId" | "servicePlan" | "interval" | "amountCents" | "signatureName" | "signatureImage" | "signedAt" | "sentAt" | "dueDate" | "status" | "paymentStatus" | "stripePaymentIntentId" | "documentUrl" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["signedAgreement"]>
 export type SignedAgreementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
@@ -1282,10 +1409,13 @@ export type $SignedAgreementPayload<ExtArgs extends runtime.Types.Extensions.Int
     customerId: string
     jobId: string | null
     servicePlan: string
+    interval: $Enums.BillingFrequency
     amountCents: number
     signatureName: string | null
     signatureImage: string | null
     signedAt: Date | null
+    sentAt: Date | null
+    dueDate: Date | null
     status: $Enums.AgreementStatus
     paymentStatus: $Enums.PaymentStatus
     stripePaymentIntentId: string | null
@@ -1724,10 +1854,13 @@ export interface SignedAgreementFieldRefs {
   readonly customerId: Prisma.FieldRef<"SignedAgreement", 'String'>
   readonly jobId: Prisma.FieldRef<"SignedAgreement", 'String'>
   readonly servicePlan: Prisma.FieldRef<"SignedAgreement", 'String'>
+  readonly interval: Prisma.FieldRef<"SignedAgreement", 'BillingFrequency'>
   readonly amountCents: Prisma.FieldRef<"SignedAgreement", 'Int'>
   readonly signatureName: Prisma.FieldRef<"SignedAgreement", 'String'>
   readonly signatureImage: Prisma.FieldRef<"SignedAgreement", 'String'>
   readonly signedAt: Prisma.FieldRef<"SignedAgreement", 'DateTime'>
+  readonly sentAt: Prisma.FieldRef<"SignedAgreement", 'DateTime'>
+  readonly dueDate: Prisma.FieldRef<"SignedAgreement", 'DateTime'>
   readonly status: Prisma.FieldRef<"SignedAgreement", 'AgreementStatus'>
   readonly paymentStatus: Prisma.FieldRef<"SignedAgreement", 'PaymentStatus'>
   readonly stripePaymentIntentId: Prisma.FieldRef<"SignedAgreement", 'String'>

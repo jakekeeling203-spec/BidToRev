@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { prisma } from "@/lib/prisma";
 import { getStripeClient } from "@/lib/stripe";
+import { handleStripeBillingEvent } from "@/lib/billing-webhook";
 
 export async function POST(request: Request) {
   const platformSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -25,38 +25,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid Stripe signature" }, { status: 400 });
   }
 
-  if (event.type === "setup_intent.succeeded") {
-    const setupIntent = event.data.object as Stripe.SetupIntent;
-    const paymentMethodId = typeof setupIntent.payment_method === "string" ? setupIntent.payment_method : setupIntent.payment_method?.id;
-    const stripeCustomerId = typeof setupIntent.customer === "string" ? setupIntent.customer : setupIntent.customer?.id;
-
-    if (stripeCustomerId && paymentMethodId) {
-      await prisma.customer.update({
-        where: { stripeCustomerId },
-        data: { defaultPaymentMethodId: paymentMethodId, cardOnFileStatus: "READY" },
-      });
-    }
-  }
-
-  if (event.type === "setup_intent.setup_failed") {
-    const setupIntent = event.data.object as Stripe.SetupIntent;
-    const stripeCustomerId = typeof setupIntent.customer === "string" ? setupIntent.customer : setupIntent.customer?.id;
-
-    if (stripeCustomerId) {
-      await prisma.customer.update({
-        where: { stripeCustomerId },
-        data: { cardOnFileStatus: "FAILED" },
-      });
-    }
-  }
-
-  if (event.type === "payment_intent.succeeded" || event.type === "payment_intent.payment_failed") {
-    const paymentIntent = event.data.object as Stripe.PaymentIntent;
-    await prisma.signedAgreement.updateMany({
-      where: { stripePaymentIntentId: paymentIntent.id },
-      data: { paymentStatus: event.type === "payment_intent.succeeded" ? "SUCCEEDED" : "FAILED" },
-    });
-  }
+  await handleStripeBillingEvent(event);
 
   return NextResponse.json({ received: true });
 }

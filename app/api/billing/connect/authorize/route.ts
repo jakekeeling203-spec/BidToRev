@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { resolveTenantId } from "@/lib/clerk-tenant";
+import { resolveTenantId, isOrgAdmin } from "@/lib/clerk-tenant";
 
 export async function GET(request: Request) {
-  const { userId, orgId } = await auth();
+  const { userId, orgId, orgRole } = await auth();
   if (!userId || !orgId) return NextResponse.redirect(new URL("/sign-in", request.url));
+  if (!isOrgAdmin(orgRole)) return NextResponse.redirect(new URL("/", request.url));
 
   const clientId = process.env.STRIPE_CONNECT_CLIENT_ID;
   if (!clientId) {

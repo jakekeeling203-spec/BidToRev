@@ -26,6 +26,10 @@ export async function requireClerkTenantContext(): Promise<ClerkTenantContext> {
   };
 }
 
+export function isOrgAdmin(orgRole: string | null | undefined): boolean {
+  return orgRole === "org:admin";
+}
+
 function tenantSlug(orgId: string) {
   return `org-${orgId.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 42)}`;
 }
